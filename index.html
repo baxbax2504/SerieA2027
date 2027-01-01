@@ -40,13 +40,29 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--azt);cursor
 <header class="hero">
  <div class="top">
   <div><h1 id="h1" tabindex="-1" style="outline:0">Chi vince la Serie A?</h1><p id="hs">Classifica, conti per lo scudetto e cose strane del campionato 2026-27.</p>
-  <nav><a href="#classifica">Classifica</a><a href="#scudetto">Scudetto</a><a href="#schedina">Schedina</a><a href="#tv">TV e orari</a><a href="#calendario">Calendario</a><a href="#squadra">La tua squadra</a><a href="#voti">Voti fantacalcio</a><a href="#rosa">La tua rosa</a><a href="#strane">Cose strane</a><a href="#storia">Storia</a></nav></div>
+  <nav><a href="#diretta">Diretta</a><a href="#classifica">Classifica</a><a href="#scudetto">Scudetto</a><a href="#schedina">Schedina</a><a href="#tv">TV e orari</a><a href="#calendario">Calendario</a><a href="#squadra">La tua squadra</a><a href="#voti">Voti fantacalcio</a><a href="#rosa">La tua rosa</a><a href="#strane">Cose strane</a><a href="#storia">Storia</a></nav></div>
   <div id="kpi"></div>
  </div>
  <svg id="campo" role="img" aria-label="Campo da calcio: ogni maglia è più vicina alla porta di destra quanti più punti ha la squadra"></svg>
 </header>
 
 <main>
+<style>
+#diretta{padding-bottom:clamp(20px,3vw,36px)}#dt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}#dt .on{background:#c4142a;color:#fff;font:600 15px/1 Saira,system-ui,sans-serif;border-radius:5px;padding:8px 12px}#ds{margin:6px 0 16px}
+#dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.dp{border-top:1px solid var(--line);padding:9px 0;min-height:62px}.dp .q{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:10px;align-items:center;font-weight:600}.dp .q>:last-child{flex-direction:row-reverse}.dp .ce2{text-align:center;line-height:1.1}.dp .ce2 b{display:block;font:800 30px/1 "Saira Condensed","Arial Narrow",sans-serif}.dp .ce2 small{font-size:13px;font-weight:400;color:var(--soft)}
+.dp .go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;font-size:14px;color:var(--soft);margin-top:3px;line-height:1.35}.dp .go>:last-child{text-align:right}
+.dp.vivo{background:var(--tint);border-radius:8px;border-color:transparent;padding-inline:12px;margin:4px -12px}.dp.vivo .ce2 b{color:var(--red)}.dp.vivo .ce2 small{color:var(--red);font-weight:600;font-size:15px}.dp.gol{background:var(--ye);color:#121722}.dp.gol .go,.dp.gol .ce2 b,.dp.gol .ce2 small{color:#121722}
+#dc{margin-top:18px}#dc summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}#dc summary::before{content:"+";font-size:24px}#dc[open] summary::before{content:"–"}#dg{columns:2;column-gap:48px}#dg .pv{grid-template-columns:24px 36px minmax(0,1fr) 34px;break-inside:avoid}#dg .pv,#dg .pv .mv{border-color:var(--line)}#dg .pv .mv.u{color:var(--azt)}#dg .pv .mv.d{color:var(--red)}
+@media(max-width:760px){#dl{grid-template-columns:minmax(0,1fr)}#dg{columns:1}.dp .q{grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr);gap:6px}}
+</style>
+<section class="band" id="diretta">
+ <div id="dt"><h2 id="dh">Risultati</h2><span class="on" id="don" hidden>In diretta</span></div>
+ <p id="ds" role="status"></p>
+ <div id="dl"></div>
+ <details id="dc" hidden><summary>Classifica se finisse così</summary><div id="dg"></div></details>
+</section>
+
 <style>
 #dv{margin-top:6px;max-width:900px}#dv .l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;min-height:28px;align-items:center;border-top:1px solid var(--line)}#dv .l>b{text-align:right;font:800 22px/1 "Saira Condensed","Arial Narrow",sans-serif}#dv .l.v>b{font-size:14px;color:var(--soft);font-weight:600}
 #dv .l>div{display:flex;flex-wrap:wrap;gap:0 22px;font-weight:600}#dv .sq{min-height:38px}#dv .vu{font-size:14px;color:var(--soft);font-weight:400}#dv[hidden],#tw[hidden]{display:none}
@@ -310,6 +326,64 @@ function avvia([D, GIO]) {
   };
   su(campo, disegna);
 
+  // Risultati in diretta: chi guarda legge il punteggio da ESPN, ogni 30 secondi e solo quando si gioca
+  const DIR = 'https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=', conOra = P.filter(p => p[6]), ORA = 36e5;
+  const vivi = new Map(), kDir = p => p[1] + '-' + p[2]; let errore = false, letta = 0, visti = {}, flash = {};
+  const qualeG = () => {
+    const ora = Date.now(), ord = [...conOra].sort((a, b) => istante(a) - istante(b)), ult = ord.filter(p => istante(p) <= ora).pop(), pros = ord.find(p => istante(p) > ora);
+    if (ult && ora - istante(ult) < 26 * ORA && !(pros && pros[0] !== ult[0] && istante(pros) - ora < 10 * ORA)) return ult[0];
+    return (pros || ult)?.[0] ?? G;
+  };
+  const idSq = n => { const x = n.replace(/\bInter\w*/, 'Inter'); return S.findIndex(q => new RegExp('\\b' + q[0] + '\\b', 'i').test(x)) };
+  const leggiDir = async giorni => {
+    for (const g of giorni) {
+      const d = await fetch(DIR + g.replace(/-/g, ''), { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; return r.json() });
+      for (const e of d.events || []) {
+        const c = e.competitions[0], h = c.competitors.find(x => x.homeAway === 'home'), a = c.competitors.find(x => x.homeAway === 'away'), th = idSq(h.team.displayName), ta = idSq(a.team.displayName);
+        if (th < 0 || ta < 0) continue;
+        const nomeT = e.status.type.name, ev = [[], []];
+        for (const x of c.details || []) {
+          if (!x.scoringPlay && !x.redCard || x.shootout) continue;
+          const g = x.athletesInvolved?.[0], sua = g?.team?.id ?? x.team?.id, casa = (x.ownGoal && g?.team?.id ? sua !== h.team.id : (x.team?.id ?? sua) === h.team.id);
+          const nm = g ? (g.displayName || '').split(' ').slice(1).join(' ') || g.displayName : '';
+          ev[casa ? 0 : 1].push(`${nm} ${x.clock?.displayValue || ''}${x.redCard ? ' espulso' : x.ownGoal ? ' (aut.)' : x.penaltyKick ? ' (rig.)' : ''}`.trim());
+        }
+        vivi.set(th + '-' + ta, { st: e.status.type.state, nt: nomeT, min: e.status.displayClock || '', x: +h.score || 0, y: +a.score || 0, ev });
+      }
+    }
+  };
+  const dirette = () => {
+    const g = qualeG(), l = P.filter(p => p[0] === g).sort((a, b) => (a[3] + (a[6] || '99')).localeCompare(b[3] + (b[6] || '99')));
+    const st = p => { const v = vivi.get(kDir(p)), sosp = v && /POSTPON|CANCEL|SUSPEND|ABANDON|DELAY/.test(v.nt); if (v && !sosp && v.st === 'in') return 'vivo'; if (M.giocata(p) || v && !sosp && v.st === 'post') return 'fine'; return sosp ? 'sosp' : 'poi' };
+    const inCorso = l.filter(p => st(p) === 'vivo'), attesa = l.filter(p => st(p) === 'poi' && p[6] && istante(p) < Date.now() && Date.now() - istante(p) < 2.5 * ORA);
+    $('dh').textContent = `${g}ª giornata`; $('don').hidden = !inCorso.length;
+    const poi = l.filter(p => st(p) === 'poi' && p[6] && istante(p) > Date.now());
+    $('ds').textContent = errore && (inCorso.length || attesa.length) ? 'La diretta non risponde: riprovo tra poco.' : inCorso.length ? `${inCorso.length === 1 ? 'Una partita in corso' : inCorso.length + ' partite in corso'}. I punteggi si aggiornano da soli.` : poi.length ? `Prossima: ${nome(poi[0][1])}-${nome(poi[0][2])}, ${quando(poi[0])}. Quando si gioca, qui vedi il punteggio in diretta.` : 'Giornata conclusa.';
+    const pr = { vivo: 0, poi: 1, sosp: 1, fine: 1 }, tutte = [...l].sort((a, b) => pr[st(a)] - pr[st(b)]);
+    $('dl').innerHTML = tutte.map(p => {
+      const k = kDir(p), v = vivi.get(k), s = st(p), x = s === 'vivo' || !M.giocata(p) ? v?.x : p[4], y = s === 'vivo' || !M.giocata(p) ? v?.y : p[5];
+      const mezzo = s === 'vivo' ? `<b>${x}-${y}</b><small>${v.nt === 'STATUS_HALFTIME' ? 'intervallo' : esc(v.min)}</small>` : s === 'fine' ? `<b>${x}-${y}</b><small>finale</small>` : s === 'sosp' ? '<small>rinviata o sospesa</small>' : `<small>${p[6] ? esc(new Date(istante(p)).toLocaleString('it', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: fuso })) : 'da fissare'}</small>`;
+      const go = v && (v.ev[0].length || v.ev[1].length) ? `<div class="go"><span>${v.ev[0].map(esc).join(', ')}</span><span>${v.ev[1].map(esc).join(', ')}</span></div>` : '';
+      return `<div class="dp ${s === 'vivo' ? 'vivo' : ''} ${flash[k] > Date.now() ? 'gol' : ''}"><div class="q">${sq(p[1])}<span class="ce2">${mezzo}</span>${sq(p[2])}</div>${go}</div>`;
+    }).join('');
+    const nuoviR = P.filter(p => { const v = vivi.get(kDir(p)); return !M.giocata(p) && v && ['vivo', 'fine'].includes(st(p)) });
+    $('dc').hidden = !nuoviR.length;
+    if (nuoviR.length) {
+      const cl = M.classifica(P.map(p => nuoviR.includes(p) ? [p[0], p[1], p[2], p[3], vivi.get(kDir(p)).x, vivi.get(kDir(p)).y] : p), N);
+      $('dg').innerHTML = cl.map((r, i) => { const d = posto[r.t] - i; return `<div class="pv"><span class="tn">${i + 1}</span><span class="mv ${d > 0 ? 'u' : d < 0 ? 'd' : ''}">${d > 0 ? '▲' + d : d < 0 ? '▼' + -d : ''}</span>${sq(r.t)}<b class="tn">${r.p}</b></div>` }).join('');
+    }
+  };
+  const giro = async () => {
+    // Giorni da leggere: partite iniziate (o quasi) di questa giornata ancora senza risultato definitivo
+    const ora = Date.now(), g = qualeG(), fin = p => vivi.get(kDir(p))?.st === 'post', att = conOra.filter(p => p[0] === g && istante(p) - ora < 5 * 6e4), da = att.filter(p => !(fin(p) || letta && M.giocata(p)) && (ora - istante(p) < 4 * ORA || !letta));
+    if (da.length && !(document.hidden && letta)) {
+      try { await leggiDir([...new Set(da.map(p => p[3]))]); errore = false; letta = ora } catch (e) { errore = true }
+      for (const [k, v] of vivi) { const t = v.x + v.y; if (k in visti && t > visti[k]) flash[k] = Date.now() + 25e3; visti[k] = t }
+    }
+    dirette();
+  };
+  dirette(); giro(); setInterval(giro, 3e4); document.addEventListener('visibilitychange', () => { if (!document.hidden) giro() });
+
   // Classifica
   const MODI = [['Vera', 'La classifica vera. Muovi il cursore per tornare indietro: le frecce dicono chi è salito o sceso rispetto alla giornata prima.'], ['In casa', 'Solo le partite giocate in casa.'], ['In trasferta', 'Solo le partite giocate fuori.'], ['Ultime 5', 'Contano solo le ultime cinque giornate: chi è in forma adesso.'], ['2 punti a vittoria', 'Com\'era fino al 1994: due punti per la vittoria, uno per il pareggio.'], ['Contro le prime 8', 'Solo le partite contro le otto migliori della classifica: chi è grande con le grandi.'], ['A distanze vere', 'Ogni riga è un punto: più spazio c\'è tra due squadre, più sono lontane. Muovi il cursore e guarda il gruppo che si allunga.']];
   let modo = 0, gio = G;
@@ -443,7 +517,7 @@ function avvia([D, GIO]) {
   // Scegliendo una squadra si vedono tutte le sue partite già fissate
   $('tf').onchange = () => { if ($('tf').value) tg = 0; tv() };
   $('tz').innerHTML = `<option value="">Il tuo fuso (${esc((ZONE.find(z => z[0] === mio) || [0, mio.split('/').pop().replace(/_/g, ' ')])[1])})</option>` + ZONE.filter(z => z[0] !== mio).map(z => `<option value="${z[0]}">${z[1]}</option>`).join('');
-  $('tz').onchange = () => { fuso = $('tz').value || undefined; testa(); scheda(); scegli(); tv() };
+  $('tz').onchange = () => { fuso = $('tz').value || undefined; testa(); scheda(); scegli(); tv(); dirette() };
   tv(); setInterval(tv, 6e4);
 
   // Difficoltà del calendario: punti che farebbe una squadra media contro quell'avversaria, in casa o fuori
