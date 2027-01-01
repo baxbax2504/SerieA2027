@@ -86,7 +86,7 @@ def applica(dati, nuove, adesso):
             if len(orari[p[0]]) >= 4 or q - adesso < timedelta(days=6):
                 nuovo = [q.date().isoformat(), q.strftime("%H:%M")]
                 if [p[3], p[6]] != nuovo:
-                    p[3], p[6], p[7] = *nuovo, "DAZN+?"
+                    p[3], p[6], p[7] = *nuovo, p[7] or "DAZN+?"  # se cambia solo l'orario, il canale resta
         while p[-1] is None:
             p.pop()
         if p != prima:
