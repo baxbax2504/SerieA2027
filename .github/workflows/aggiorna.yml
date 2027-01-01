@@ -31,12 +31,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dati.json
+          git add dati.json giocatori.json
           if git diff --cached --quiet; then echo "nuovo=no" >> "$GITHUB_OUTPUT"; else
             git commit -m "Aggiorna i dati" && git pull --rebase && git push && echo "nuovo=si" >> "$GITHUB_OUTPUT"; fi
       - name: Prepara il sito
         if: github.event_name != 'schedule' || steps.salva.outputs.nuovo == 'si'
-        run: mkdir _site && cp -r index.html motore.js dati.json font _site/
+        run: mkdir _site && cp -r index.html motore.js dati.json giocatori.json font _site/
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'schedule' || steps.salva.outputs.nuovo == 'si'
       - uses: actions/deploy-pages@v4

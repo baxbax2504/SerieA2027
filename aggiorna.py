@@ -10,6 +10,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import giocatori
+
 FILE = Path(__file__).parent / "dati.json"
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates="
 CSV = "https://www.football-data.co.uk/mmz4281/2627/I1.csv"
@@ -46,7 +48,7 @@ def da_espn(squadre):
                 print("::warning::" + str(err))
                 continue
             st = e["status"]["type"]
-            v = {"quando": datetime.strptime(e["date"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).astimezone(ROMA),
+            v = {"id": e["id"], "quando": datetime.strptime(e["date"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).astimezone(ROMA),
                  "rinviata": bool(re.search("POSTPONED|CANCEL|ABANDON|SUSPEND", st.get("name", "")))}
             if st.get("completed") and not v["rinviata"]:
                 v["gol"] = [int(lati[x]["score"]) for x in ("home", "away")]
@@ -117,6 +119,10 @@ def main():
     if novita or (adesso.date() - date.fromisoformat(dati["aggiornato"])).days >= 25:
         dati["aggiornato"] = adesso.date().isoformat()
         scrivi(dati)
+    try:
+        giocatori.aggiorna(dati, nuove, adesso, leggi, indice)
+    except Exception as e:  # i voti non devono mai bloccare i risultati
+        print(f"::warning::Voti non aggiornati: {e!r}")
 
 
 if __name__ == "__main__":
