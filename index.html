@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SerieA2027: classifica, scudetto, orari e TV</title>
+<meta name="description" content="La Serie A 2026-27: classifica, quanto manca allo scudetto, schedina 1X2, orari e canali TV, calendario e curiosità.">
+<meta property="og:title" content="SerieA2027"><meta property="og:description" content="Classifica, corsa scudetto, schedina, orari TV e cose strane della Serie A 2026-27."><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<meta name="theme-color" content="#0b47b8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230b47b8'/%3E%3Cpath d='M13 7Q20 13 27 7L36 12 32 20 29 18V34H11V18L8 20 4 12Z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Saira";font-weight:400;font-display:swap;src:url(font/saira-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira";font-weight:600;font-display:swap;src:url(font/saira-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-weight:600;font-display:swap;src:url(font/saira-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-weight:800;font-display:swap;src:url(font/saira-condensed-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11151c);--ink:light-dark(#121722,#f1f4f8);--soft:light-dark(#56607a,#a9b3c6);--line:light-dark(#d3d9e4,#333c4c);--tint:light-dark(#edf2fb,#1a212d);--az:#0b47b8;--azt:light-dark(#0b47b8,#86b0ff);--ye:#ffd60a;--mo:light-dark(#0b1220,#8f9bb3);--red:light-dark(#c4142a,#ff7484)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3,.num{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05}
+h2{font-size:clamp(32px,5vw,46px)}h3{font-size:27px}
+.band{padding:clamp(36px,5vw,64px) max(16px,calc((100% - 1240px)/2),4vw)}.sub{max-width:68ch;margin:8px 0 20px}
+.num,td,.tn{font-variant-numeric:tabular-nums}a{color:inherit}
+button,select{font:600 16px Saira,system-ui,sans-serif;min-height:44px;border-radius:6px;padding:0 14px;cursor:pointer;background:none;border:1.5px solid var(--line);color:var(--ink)}select{background:var(--bg);border-color:var(--ink);max-width:100%}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}.mg{width:28px;height:28px;flex:none;display:block}.scroll{overflow-x:auto}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--azt);cursor:pointer}.row{display:flex;flex-wrap:wrap;gap:8px}.sq{display:flex;align-items:center;gap:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+<style>
+.hero{background:var(--az);color:#fff}
+.hero .top{padding:22px max(16px,calc((100% - 1240px)/2),4vw) 20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,52px)}.hero .top p{max-width:60ch;margin-top:8px}
+.hero nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}.hero nav a{padding:10px 0;font-weight:600}
+#kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#kpi .num{display:block;font-size:clamp(38px,6vw,68px);line-height:.95;color:var(--ye)}#kpi div{font-size:14px;line-height:1.3}
+#campo{display:block;width:100%;height:clamp(300px,36vw,420px)}#campo text{font:800 13px "Saira Condensed","Arial Narrow",sans-serif;fill:#fff;text-anchor:middle}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+ <div class="top">
+  <div><h1 id="h1" tabindex="-1" style="outline:0">Chi vince la Serie A?</h1><p id="hs">Classifica, conti per lo scudetto e cose strane del campionato 2026-27.</p>
+  <nav><a href="#classifica">Classifica</a><a href="#scudetto">Scudetto</a><a href="#schedina">Schedina</a><a href="#tv">TV e orari</a><a href="#calendario">Calendario</a><a href="#squadra">La tua squadra</a><a href="#strane">Cose strane</a><a href="#storia">Storia</a></nav></div>
+  <div id="kpi"></div>
+ </div>
+ <svg id="campo" role="img" aria-label="Campo da calcio: ogni maglia è più vicina alla porta di destra quanti più punti ha la squadra"></svg>
+</header>
+
+<main>
+<style>
+#dv{margin-top:6px;max-width:900px}#dv .l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;min-height:28px;align-items:center;border-top:1px solid var(--line)}#dv .l>b{text-align:right;font:800 22px/1 "Saira Condensed","Arial Narrow",sans-serif}#dv .l.v>b{font-size:14px;color:var(--soft);font-weight:600}
+#dv .l>div{display:flex;flex-wrap:wrap;gap:0 22px;font-weight:600}#dv .sq{min-height:38px}#dv .vu{font-size:14px;color:var(--soft);font-weight:400}#dv[hidden],#tw[hidden]{display:none}
+#tab{width:100%;border-collapse:collapse;font-size:16px}#tab th{font-size:14px;font-weight:600;color:var(--soft);text-align:center;padding:6px 8px;white-space:nowrap}#tab td{text-align:center;padding:5px 8px;border-top:1px solid var(--line);white-space:nowrap}
+#tab .name{text-align:left;position:sticky;left:0;background:var(--bg);font-weight:600}#tab .pt{font:800 24px/1 "Saira Condensed","Arial Narrow",sans-serif}
+.ps{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:5px;font-size:14px;flex:none}.ps.a{background:var(--az);color:#fff}.ps.b{background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--azt)}.ps.z{background:#c4142a;color:#fff}
+.mv{font-size:13px;font-weight:600;width:26px}.mv.u{color:var(--azt)}.mv.d{color:var(--red)}
+.f{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;font-size:13px;font-weight:600;margin-right:3px;background:var(--tint);color:var(--ink)}.f.V{background:var(--az);color:#fff}.f.P{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--soft)}
+.gio{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:14px 0 8px;font-weight:600}.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-top:14px;align-items:center}.key span{display:flex;gap:6px;align-items:center}.key .ps{width:18px;height:18px}
+@media(max-width:600px){#tab{font-size:15px}#tab .name{width:43vw}#tab td,#tab th{padding-inline:6px}#tab .name .mg{display:none}}
+</style>
+<section class="band" id="classifica">
+ <h2>La classifica, vista come vuoi</h2>
+ <p class="sub" id="ms"></p>
+ <div class="row" id="modi" role="group" aria-label="Tipo di classifica"></div>
+ <div class="gio"><label for="gr" id="gl">Dopo la giornata</label><input type="range" id="gr" min="1"></div>
+ <div id="dv" hidden></div><div class="scroll" id="tw" tabindex="0" aria-label="Classifica"><table id="tab"><thead><tr><th class="name">Squadra</th><th>Punti</th><th>Ultime 5</th><th>Giocate</th><th>Vinte</th><th>Pari</th><th>Perse</th><th>Gol</th><th>Differenza</th></tr></thead><tbody></tbody></table></div>
+ <div class="key"><span><i class="ps a"></i>Champions League</span><span><i class="ps b"></i>Europa e Conference League</span><span><i class="ps z"></i>Retrocessione</span></div>
+</section>
+
+<style>
+#scudetto{background:var(--tint)}
+.reg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin:22px 0 32px}.reg .num{display:block;font-size:clamp(40px,5vw,60px);color:var(--azt)}.reg p{max-width:40ch}
+.cor{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:4px 14px;align-items:center;padding:6px 0;font-weight:600}
+.pista{position:relative;height:28px;background:var(--bg);border-radius:4px;overflow:hidden}.pista i{position:absolute;inset:0 auto 0 0}.pista .fa{background:var(--azt);opacity:.28}.pista .gi{background:var(--az)}.pista span{position:absolute;inset:0 auto 0 8px;color:#fff;font-size:14px;line-height:28px}.pista em{position:absolute;right:8px;line-height:28px;font-style:normal;font-size:14px;color:var(--ink)}
+.cor .q{text-align:right;font:800 24px/1 "Saira Condensed","Arial Narrow",sans-serif}.cor.h{font-size:14px;color:var(--soft)}.cor.h span:last-child{text-align:right}
+.pan{background:var(--bg);border-radius:8px;padding:clamp(16px,2.4vw,28px);margin-top:32px}
+#tempo svg{display:block;width:100%;height:clamp(260px,32vw,360px);margin-top:12px}#tempo text{font:600 13px Saira,system-ui,sans-serif;fill:var(--soft)}#tl4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 20px;margin-top:6px}#tl4 div{border-top:4px solid var(--k);padding-top:5px;display:flex;justify-content:space-between;gap:6px;font-weight:600}
+@media(max-width:700px){#tl4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#ritmo .r{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.3fr);gap:4px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}#ritmo .r>.sq{font-weight:600}.bb{height:14px;background:var(--tint);border-radius:3px;overflow:hidden}.bb i{display:block;height:100%;background:var(--az)}.no .bb i{background:#c4142a}
+@media(max-width:700px){.reg{grid-template-columns:minmax(0,1fr)}.cor{grid-template-columns:104px minmax(0,1fr) 62px;gap:4px 8px}.cor .mg{display:none}#ritmo .r{grid-template-columns:110px minmax(0,1fr)}#ritmo .r p{grid-column:1/-1}}
+</style>
+<section class="band" id="scudetto">
+ <h2>Quanto manca allo scudetto</h2>
+ <div class="reg" id="reg"></div>
+ <div class="cor h"><span></span><span>Punti di oggi e massimo che può ancora fare</span><span>Scudetto</span></div>
+ <div id="corsa"></div>
+ <div class="pan"><h3>Cosa devono fare le altre?</h3>
+  <label for="rp" id="rl"></label><input type="range" id="rp" min="1" max="3" step=".05" value="2">
+  <div id="ritmo"></div></div>
+ <div class="pan" id="tempo"><h3>La macchina del tempo dello scudetto</h3><p id="mt" style="max-width:72ch;margin-top:6px">Rifaccio i conti di ogni giornata…</p>
+  <svg id="mg4" role="img" aria-label="Probabilità di vincere lo scudetto, giornata per giornata"></svg>
+  <label for="mr" id="ml" style="display:block;font-weight:600;margin-top:8px"></label><input type="range" id="mr" min="1"><div id="tl4"></div></div>
+</section>
+
+<style>
+#schedina{background:var(--az);color:#fff}
+.sc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}.carta{background:#fff;color:#121722;border-radius:8px;padding:clamp(14px,2vw,24px);color-scheme:light}
+.sc h3{display:flex;justify-content:space-between;align-items:center;gap:8px}.sc button{border-color:#8d99b1;color:#121722}
+.nv{display:flex;gap:6px;align-items:center}.nv button{width:44px;padding:0;font-size:22px}
+.pa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:9px 0;border-top:1px solid #d3d9e4}.pa b{font-weight:600}.pa small{font-size:13px;color:#56607a;grid-column:1}
+.ux{grid-row:1/3;grid-column:2;display:flex;gap:4px}.ux button{width:48px;min-height:48px;padding:0;line-height:1.05;font-size:17px}.ux small{display:block;font-size:13px;font-weight:400;color:#56607a}.ux button[aria-pressed=true]{background:var(--ye);color:#121722;border-color:#121722}.ux button[aria-pressed=true] small{color:#121722}
+.ris{font:800 26px/1 "Saira Condensed","Arial Narrow",sans-serif}.cmd{margin-top:14px}
+.pv{display:grid;grid-template-columns:24px 36px minmax(0,1fr) 34px 52px;gap:0 6px;align-items:center;padding:3px 0;border-top:1px solid #e3e8f1;font-size:15px}.pv b{text-align:right}.pv .mv.u{color:#0b47b8}.pv .mv.d{color:#c4142a}.pv.h{border:0;font-size:13px;color:#56607a}.pv .tn:last-child,.pv b{text-align:right}
+@media(max-width:860px){.sc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="schedina">
+ <h2>La schedina: e se finisse così?</h2>
+ <p class="sub">Segna 1, X o 2 sulle prossime partite e guarda come cambiano la classifica e le probabilità di scudetto. I numeri piccoli sono le probabilità stimate, I segni restano salvati su questo dispositivo.</p>
+ <div class="sc"><div class="carta"><h3><span id="sg"></span><span class="nv"><button id="gp" aria-label="Giornata precedente">‹</button><button id="gn" aria-label="Giornata successiva">›</button></span></h3>
+  <div id="pa"></div><div class="row cmd"><button id="fav">Vincono i favoriti</button><button id="sor">A caso</button><button id="sop">Solo sorprese</button><button id="can">Cancella tutto</button></div></div>
+  <div class="carta"><h3 id="pt"></h3><p id="pd" role="status" style="margin:6px 0 10px;font-size:15px"></p><div id="pv"></div></div></div>
+</section>
+
+<style>
+#tv .prox{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;margin:20px 0 30px;align-items:end}
+#np .num{display:block;font-size:clamp(38px,5.4vw,64px);color:var(--azt)}#np p{font-size:18px;margin-top:6px}
+#can4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;font-size:15px;line-height:1.35}#can4 b{display:block;font-size:17px}
+.tb{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin-bottom:10px}.tb label{display:grid;gap:4px;font-size:14px}
+.gd{display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 24px;padding:16px 0;border-top:1.5px solid var(--ink)}.gd h3{font-size:25px}.gd h3::first-letter{text-transform:uppercase}.gd header p{font-size:14px;color:var(--soft)}
+.tm{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.tm:first-child{border:0;padding-top:0}.tm .num{font-size:25px}.tm .sf{display:flex;flex-wrap:wrap;gap:2px 20px;font-weight:600}.tm .sf small{font-weight:400;font-size:14px;color:var(--soft)}.tm.fa{opacity:.55}
+.ch{display:flex;gap:5px;align-items:center}.ch small{font-size:14px;color:var(--soft)}.ch span{border-radius:4px;padding:3px 9px;font-size:14px;font-weight:600;background:var(--ink);color:var(--bg)}.ch .sk{background:var(--az);color:#fff}
+@media(max-width:760px){#tv .prox,.gd{grid-template-columns:minmax(0,1fr)}.gd header{margin-bottom:10px}.tm{grid-template-columns:56px minmax(0,1fr)}.ch{grid-column:2}}
+</style>
+<section class="band" id="tv">
+ <h2>Dove e quando vederle in TV</h2>
+ <div class="prox"><div id="np"></div>
+ <div id="can4"><p><b>DAZN</b>Tutte le 10 partite di ogni giornata</p><p><b>Sky</b>3 partite a giornata, con il pacchetto Sky Calcio</p><p><b>NOW</b>Le stesse 3 di Sky, in streaming</p><p><b>Rai e RaiPlay</b>Solo i gol e le sintesi, gratis</p></div></div>
+ <div class="tb"><div class="row" id="tg" role="group" aria-label="Giornata"></div>
+  <label for="tf">Mostra<select id="tf"><option value="">Tutte le partite</option><option value="sky">Solo quelle anche su Sky e NOW</option></select></label>
+  <label for="tz">Orari di<select id="tz"></select></label></div>
+ <div id="tl"></div>
+ <p id="tn" style="font-size:14px;color:var(--soft);margin-top:14px"></p>
+</section>
+
+<style>
+#calendario{background:var(--tint)}.cg{display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr)) 64px;gap:4px;align-items:stretch;margin-bottom:4px}.cg>.sq{font-weight:600}
+.ce{border-radius:4px;text-align:center;padding:5px 2px;font-weight:600;line-height:1.2;background:var(--bg)}.ce small{display:block;font-size:13px;font-weight:400}
+.d1{background:#0b47b8;color:#fff}.d2{background:light-dark(#b5cbf5,#2b4f95);color:var(--ink)}.d4{background:light-dark(#f8c5ca,#7c2b36);color:var(--ink)}.d5{background:#b8132a;color:#fff}
+.cg .tt{display:grid;place-items:center;font:800 22px/1 "Saira Condensed","Arial Narrow",sans-serif}.cg.h{font-size:14px;color:var(--soft);text-align:center}.kk{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;align-items:center;margin-top:16px}.kk i{width:30px;height:16px;border-radius:3px}
+@media(max-width:700px){.cg{grid-template-columns:84px repeat(6,minmax(0,1fr));gap:3px;font-size:14px}.cg .mg,.cg .tt,.cg.h span:last-child{display:none}}
+</style>
+<section class="band" id="calendario">
+ <h2>Chi ha la strada in discesa</h2>
+ <p class="sub" id="ct"></p>
+ <div class="row" id="co" role="group" aria-label="Ordina le squadre" style="margin-bottom:16px"><button aria-pressed="true">Dal più facile</button><button aria-pressed="false">In ordine di classifica</button></div>
+ <div id="cl"></div>
+ <div class="kk"><span>Facile</span><i class="d1"></i><i class="d2"></i><i style="background:var(--bg)"></i><i class="d4"></i><i class="d5"></i><span>Difficile</span></div>
+</section>
+
+<style>
+.ts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:26px}.ts h3{margin-bottom:10px}
+#sk{display:flex;flex-wrap:wrap;align-items:end;gap:14px 20px;margin-top:16px}#sk .mg{width:88px;height:88px}#sk label{display:grid;gap:4px;font-size:14px}#ss{font-size:18px;max-width:56ch;flex:1 1 300px}
+#is{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;align-items:end;height:200px}#is div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px}#is i{display:block;background:var(--line);border-radius:3px 3px 0 0;min-height:2px}#is .a i{background:var(--az)}#is .z i{background:#c4142a}
+#an{display:block;width:100%;height:220px}#an text{font:600 13px Saira,system-ui,sans-serif;fill:var(--soft)}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.li small{color:var(--soft);font-size:14px;display:block}
+@media(max-width:760px){.ts{grid-template-columns:minmax(0,1fr)}#is{gap:2px}#is span:nth-child(3){font-size:13px}#is div:nth-child(even) span:last-child{visibility:hidden}}
+</style>
+<section class="band" id="squadra">
+ <h2>La tua squadra</h2>
+ <div id="sk"><span id="sm"></span><label for="st">Scegli<select id="st"></select></label><p id="ss"></p></div>
+ <div class="ts"><div><h3>Dove può finire</h3><div id="is"></div><p style="font-size:14px;color:var(--soft);margin-top:6px">Posto finale, su 10.000 campionati simulati. Percentuali sopra le colonne.</p></div>
+ <div><h3>Posizione, giornata dopo giornata</h3><svg id="an" role="img" aria-label="Posizione in classifica per giornata"></svg></div>
+ <div><h3>Le ultime cinque</h3><div id="ul"></div></div><div><h3>Le prossime cinque</h3><div id="pr"></div></div></div>
+</section>
+
+<style>
+#strane{background:var(--tint)}#cs{columns:3 300px;column-gap:40px;margin-top:22px}
+.c{break-inside:avoid;padding:0 0 28px}.c .num{display:block;font-size:54px;color:var(--azt);line-height:1}.c h3{font-size:25px;margin:2px 0 4px}
+#cat{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin:14px 0}#cat label{display:grid;gap:4px;font-size:14px}
+#cr{font-size:17px}#cr ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center}#cr li{display:flex;align-items:center;gap:8px;font-weight:600}#cr li>span:not(.sq){background:var(--az);color:#fff;border-radius:5px;padding:2px 10px;font-size:15px}
+</style>
+<section class="band" id="strane">
+ <h2>Cose strane di questo campionato</h2>
+ <div id="cs"></div>
+ <div class="pan" style="margin-top:4px"><h3>La prova che la mia squadra è più forte della tua</h3><p class="sub" style="margin-bottom:0">Se A ha battuto B e B ha battuto C, allora A è più forte di C. Non è vero, ma al bar funziona sempre.</p>
+  <div id="cat"><label for="c1">Dimostra che<select id="c1"></select></label><label for="c2">è più forte di<select id="c2"></select></label><button id="cx">Scambia</button></div><div id="cr" role="status"></div></div>
+</section>
+
+<style>
+#gs{display:block;width:100%;height:clamp(300px,40vw,440px);margin-top:8px}#gs text{font:600 13px Saira,system-ui,sans-serif;fill:var(--soft)}
+#ro{font-weight:600;min-height:1.5em;margin:10px 0}#an13{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 36px;margin-top:14px}#an13 button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:70px minmax(0,1fr);gap:0 10px;padding:10px 0;border-top:1px solid var(--line);line-height:1.35}#an13 button:focus-visible{outline:3px solid var(--azt)}#an13 button[aria-pressed=true]{background:var(--tint)}#an13 small{font-size:14px;color:var(--soft)}#an13 .ko{color:var(--red)}
+.foot{background:#0b1f4b;color:#fff;font-size:14px}.foot p{max-width:88ch;margin-bottom:8px}
+</style>
+<section class="band" id="storia">
+ <h2 id="sh">Chi era primo a questo punto ha poi vinto?</h2>
+ <p class="sub" id="sp"></p>
+ <svg id="gs" role="img" aria-label="Punti della prima in classifica di oggi confrontati con quelli dei campioni degli ultimi 13 campionati"></svg>
+ <p id="ro"></p><div id="an13"></div>
+</section>
+</main>
+<style>
+#up{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:8px;min-height:48px;background:#0b1f4b;color:#fff;border:2px solid #fff;box-shadow:0 2px 10px #0006}#up[hidden]{display:none}
+#up::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2.5px 0 0 2.5px;rotate:45deg;margin-top:5px}
+.foot{padding-bottom:88px}
+</style>
+<button id="up" type="button" hidden>Torna su</button>
+<footer class="band foot">
+ <p id="agg"></p>
+ <p>Le probabilità vengono da 10.000 finali di campionato giocati dal computer: la forza di ogni squadra dipende dai gol fatti e subiti finora e dagli avversari incontrati. Non contano infortuni, mercato e coppe: sono una stima, non una previsione certa né un consiglio per scommettere.</p>
+ <p>Nel calendario, la media indica quanti punti a partita farebbe una squadra di forza media contro quelle avversarie, tenendo conto di casa e trasferta.</p>
+ <p>A pari punti valgono gli scontri diretti, quando sono stati giocati entrambi, poi la differenza reti. Per il primo posto, e per l'ultimo posto salvezza, a pari punti si gioca uno spareggio. I posti in Europa possono cambiare con la Coppa Italia.</p>
+ <p>Risultati e calendario: <a href="https://github.com/openfootball/italy">openfootball</a> (pubblico dominio), ESPN e <a href="https://www.footballwebpages.co.uk/italian-serie-a/fixtures-results/december">Football Web Pages</a>. Orari e TV: <a href="https://calciodangolo.com/serie-a-anticipi-posticipi-13-19-giornata-orari-tv/">Calcio d'angolo</a> e <a href="https://www.calcioefinanza.it/2026/12/15/serie-anticipi-posticipi-20-21-turno/">Calcio e Finanza</a>, dal programma della Lega Serie A. Pagina amatoriale, non ufficiale e non collegata alla Lega o alle squadre.</p>
+</footer>
+
+<script src="motore.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), M = Motore;
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const leggi = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v } catch { return v } };
+const salva = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+const pct = x => x <= 0 ? '0%' : x < .01 ? '<1%' : x > .99 && x < 1 ? '>99%' : Math.round(x * 100) + '%';
+const somma = a => a.reduce((x, y) => x + y, 0), dec = (x, n = 1) => x.toFixed(n).replace('.', ',');
+// Articoli: "la Lazio", "l'Inter", "il Milan"
+const MAS = new Set(['Bologna', 'Cagliari', 'Como', 'Frosinone', 'Genoa', 'Lecce', 'Milan', 'Monza', 'Napoli', 'Parma', 'Sassuolo', 'Torino', 'Venezia']);
+const art = n => (/^[AEIOU]/.test(n) ? "l'" : MAS.has(n) ? 'il ' : 'la ') + n;
+const Art = n => { const a = art(n); return a[0].toUpperCase() + a.slice(1) };
+const al = n => art(n).replace(/^l'/, "all'").replace(/^il /, 'al ').replace(/^la /, 'alla ');
+const il = n => art(n).replace(/^l'/, "dell'").replace(/^il /, 'del ').replace(/^la /, 'della ');
+const sul = n => art(n).replace(/^l'/, "sull'").replace(/^il /, 'sul ').replace(/^la /, 'sulla ');
+// Ora italiana -> istante universale
+const istante = p => {
+  const w = Date.parse(p[3] + 'T' + p[6] + ':00Z'); let u = w;
+  for (let i = 0; i < 2; i++) {
+    const q = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(u).map(x => [x.type, x.value]));
+    u += w - Date.parse(`${q.year}-${q.month}-${q.day}T${q.hour}:${q.minute}:00Z`);
+  }
+  return u;
+};
+const giorno = d => new Date(d + 'T12:00:00').toLocaleDateString('it', { day: 'numeric', month: 'long' });
+let fuso; // vuoto = fuso di chi guarda
+const quando = p => p[6] ? new Date(istante(p)).toLocaleString('it', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: fuso }) + (p[7] ? ', ' + p[7].replace('+?', '').replace('+', ' e ') : '') : `verso ${/^(8|11) /.test(giorno(p[3])) ? "l'" : 'il '}${giorno(p[3])}, orario da fissare`;
+const su = (el, f) => new ResizeObserver(f).observe(el);
+
+function avvia(D) {
+  const S = D.squadre, N = S.length, P = D.partite, TOT = 2 * (N - 1), nome = t => S[t][0];
+  const fatte = P.filter(M.giocata), G = Math.max(...fatte.map(p => p[0]));
+  const C = M.classifica(P, N), F = M.forze(P, N), Z = M.simula(P, N, { giri: 10000, f: F }), T = M.scudetto(P, N, TOT);
+  const posto = Array(N); C.forEach((r, i) => posto[r.t] = i);
+  const capo = T.prima, sec = C[1], q = (t, a, b) => somma(Z.pos[t].slice(a, b));
+
+  // Maglie
+  $('defs').innerHTML = '<defs>' + S.map(([, , tipo, a, b], t) => {
+    const d = 'M13 4Q20 10 27 4L38 10 33.5 19 30 17V37H10V17L6.5 19 2 10Z';
+    const dis = tipo === 1 ? [6, 14, 22, 30].map(x => `<path d="M${x + 2} 0h4v40h-4z" fill="${b}"/>`).join('') : tipo === 2 ? `<path d="M20 0h20v40H20z" fill="${b}"/>` : tipo === 3 ? `<path d="M23 0h4v40h-4z" fill="${b}"/>` : tipo === 4 ? `<path d="M17 0h6v40h-6zM0 17h40v6H0z" fill="${b}"/>` : `<path d="M13 4Q20 10 27 4L29 5Q20 14 11 5Z" fill="${b}"/>`;
+    return `<clipPath id="k${t}"><path d="${d}"/></clipPath><symbol id="m${t}" viewBox="0 0 40 40"><g clip-path="url(#k${t})"><path d="M0 0h40v40H0z" fill="${a}"/>${dis}</g><path d="${d}" fill="none" stroke="var(--mo)" stroke-width="1.6" stroke-linejoin="round"/></symbol>`;
+  }).join('') + '</defs>';
+  const mg = t => `<svg class="mg" aria-hidden="true"><use href="#m${t}"/></svg>`, sq = t => `<span class="sq">${mg(t)}${nome(t)}</span>`;
+
+  // Testata
+  const gg = P.filter(p => p[0] === Math.min(TOT, capo.g + T.fra)).map(p => p[3]).sort().pop();
+  $('h1').textContent = T.deciso ? `${Art(nome(capo.t))} ha vinto lo scudetto` : `${Art(nome(capo.t))} è a ${T.manca} punti dallo scudetto`;
+  const big = P.filter(p => !M.giocata(p) && [p[1], p[2]].every(t => posto[t] < 2)).sort(M.perData)[0];
+  const testa = () => $('hs').textContent = `Dopo ${capo.g} partite ha ${capo.p} punti, ${capo.p - sec.p} più ${il(nome(sec.t))}.` + (big ? ` Il prossimo scontro diretto è ${nome(big[1])}-${nome(big[2])}, ${big[6] ? new Date(istante(big)).toLocaleString('it', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: fuso }) + (big[7] ? ', su ' + big[7].replace('+?', '').replace('+', ' e ') : '') : giorno(big[3])}.` : '');
+  testa();
+  $('kpi').innerHTML = `<div><span class="num">${pct(Z.pos[capo.t][0])}</span>probabilità che vinca ${art(nome(capo.t))}</div><div><span class="num">${T.restano}</span>giornate ancora da giocare</div><div><span class="num">${capo.g + T.fra}ª</span>prima giornata in cui può festeggiare</div>`;
+
+  // Campo: posizione orizzontale = punti
+  const campo = $('campo');
+  const disegna = () => {
+    const W = campo.clientWidth, H = campo.clientHeight, pic = W < 620, m = pic ? 31 : 52, sx = pic ? 26 : 60, dx = pic ? 50 : 120;
+    const lo = C[N - 1].p, hi = C[0].p, X = p => sx + (p - lo) / (hi - lo || 1) * (W - sx - dx), corsie = Math.max(3, Math.floor((H - 50) / (m + 17))), alt = (H - 44) / corsie;
+    const messi = [], ordine = [...Array(corsie).keys()].sort((a, b) => Math.abs(a - (corsie - 1) / 2) - Math.abs(b - (corsie - 1) / 2));
+    for (const r of C) { const x = X(r.p); const lib = ordine.filter(k => !messi.some(z => z.k === k && Math.abs(z.x - x) < (pic ? m + 1 : 84))), uso = k => messi.filter(z => z.k === k).length; let k = lib.sort((a, b) => uso(a) - uso(b))[0]; if (k == null) k = ordine[messi.length % corsie]; messi.push({ x, k, r }) }
+    const fasce = pic ? 8 : 14, cy = H / 2, aH = Math.min(H * .74, 300), pH = aH * .48, L = W - (pic ? 14 : 34);
+    campo.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    campo.innerHTML = [...Array(fasce)].map((_, i) => `<rect x="${i * W / fasce}" width="${W / fasce + 1}" height="${H}" fill="${i % 2 ? '#1c8244' : '#218f4c'}"/>`).join('') +
+      `<g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"><path d="M0 12H${L}V${H - 12}H0M${W * .42} 12V${H - 12}"/><circle cx="${W * .42}" cy="${cy}" r="${H * .2}"/><path d="M${L} ${cy - aH / 2}H${L - (pic ? 74 : 190)}V${cy + aH / 2}H${L}M${L} ${cy - pH / 2}H${L - (pic ? 30 : 74)}V${cy + pH / 2}H${L}"/></g>` +
+      `<g stroke="#fff" stroke-opacity=".7"><path d="${[...Array(7)].map((_, i) => `M${L} ${cy - 44 + i * 14.7}H${W}`).join('')}${[1, 2, 3].map(i => `M${L + i * (W - L) / 3} ${cy - 44}V${cy + 44}`).join('')}"/><path d="M${L} ${cy - 45}V${cy + 45}" stroke-width="6" stroke-opacity="1"/></g>` +
+      messi.map(({ x, k, r }) => { const y = 24 + alt * k + (alt - m - 15) / 2; return `<g><ellipse cx="${x}" cy="${y + m * .95}" rx="${m * .36}" ry="4" fill="#0b3d1f" opacity=".5"/><use href="#m${r.t}" x="${x - m / 2}" y="${y}" width="${m}" height="${m}"/><text x="${x}" y="${y + m + 11}">${pic ? S[r.t][1] : nome(r.t)}${pic ? '' : ' ' + r.p}</text></g>` }).join('');
+  };
+  su(campo, disegna);
+
+  // Classifica
+  const MODI = [['Vera', 'La classifica vera. Muovi il cursore per tornare indietro: le frecce dicono chi è salito o sceso rispetto alla giornata prima.'], ['In casa', 'Solo le partite giocate in casa.'], ['In trasferta', 'Solo le partite giocate fuori.'], ['Ultime 5', 'Contano solo le ultime cinque giornate: chi è in forma adesso.'], ['2 punti a vittoria', 'Com\'era fino al 1994: due punti per la vittoria, uno per il pareggio.'], ['Contro le prime 8', 'Solo le partite contro le otto migliori della classifica: chi è grande con le grandi.'], ['A distanze vere', 'Ogni riga è un punto: più spazio c\'è tra due squadre, più sono lontane. Muovi il cursore e guarda il gruppo che si allunga.']];
+  let modo = 0, gio = G;
+  const tabella = () => {
+    const fino = gio; let r, prec = null; const vera = M.classifica(P, N, 'tutte', fino);
+    if (modo === 1) r = M.classifica(P, N, 'casa', fino); else if (modo === 2) r = M.classifica(P, N, 'fuori', fino);
+    else if (modo === 3) r = M.classifica(P.filter(p => p[0] > fino - 5), N, 'tutte', fino);
+    else if (modo === 4) { r = vera.map((x, i) => ({ ...x, p: x.p - x.v, i })).sort((a, b) => b.p - a.p || b.gf - b.gs - a.gf + a.gs || a.i - b.i); prec = vera }
+    else if (modo === 5) {
+      const top = new Set(vera.slice(0, 8).map(x => x.t)), per = Array.from({ length: N }, (_, t) => ({ t, g: 0, v: 0, n: 0, s: 0, gf: 0, gs: 0, p: 0 }));
+      for (const p of fatte) if (p[0] <= fino) for (const [t, a, x, y] of [[p[1], p[2], p[4], p[5]], [p[2], p[1], p[5], p[4]]]) if (top.has(a)) { const k = per[t]; k.g++; k.gf += x; k.gs += y; x > y ? (k.v++, k.p += 3) : x === y ? (k.n++, k.p++) : k.s++ }
+      r = per.sort((a, b) => b.p - a.p || b.gf - b.gs - a.gf + a.gs || b.gf - a.gf);
+    } else { r = vera; if (fino > 1) prec = M.classifica(P, N, 'tutte', fino - 1) }
+    $('ms').textContent = MODI[modo][1]; $('gl').textContent = `Dopo la ${fino}ª giornata`;
+    document.querySelectorAll('#modi button').forEach((b, i) => b.setAttribute('aria-pressed', i === modo));
+    $('dv').hidden = modo !== 6; $('tw').hidden = modo === 6;
+    if (modo === 6) {
+      let h = '';
+      for (let k = vera[0].p; k >= vera[N - 1].p; k--) {
+        const l = vera.map((x, i) => [x, i]).filter(x => x[0].p === k), su1 = vera.filter(x => x.p > k).pop(), giu1 = vera.find(x => x.p < k);
+        const salto = !l.length && su1.p - giu1.p >= 4 && k === su1.p - Math.floor((su1.p - giu1.p) / 2) ? `<span class="vu">${su1.p - giu1.p} punti di distanza</span>` : '';
+        h += `<div class="l ${l.length ? '' : 'v'}"><b class="tn">${k}</b><div>${l.map(([x, i]) => `<span class="sq"><span class="ps ${i < 4 ? 'a' : i < 6 ? 'b' : i > N - 4 ? 'z' : ''}">${i + 1}</span>${mg(x.t)}${nome(x.t)}</span>`).join('')}${salto}</div></div>`;
+      }
+      $('dv').innerHTML = h; return;
+    }
+    const finoP = P.filter(p => p[0] <= fino);
+    $('tab').tBodies[0].innerHTML = r.map((x, i) => {
+      const d = prec ? prec.findIndex(y => y.t === x.t) - i : 0, v = modo === 0 ? i : 9;
+      const filtro = modo === 1 ? z => z.casa : modo === 2 ? z => !z.casa : () => true;
+      return `<tr><td class="name"><span class="sq"><span class="ps ${v < 4 ? 'a' : v < 6 ? 'b' : modo === 0 && i > N - 4 ? 'z' : ''}">${i + 1}</span>${prec ? `<span class="mv ${d > 0 ? 'u' : d < 0 ? 'd' : ''}">${d > 0 ? '▲' + d : d < 0 ? '▼' + -d : ''}</span>` : ''}${mg(x.t)}${nome(x.t)}</span></td><td class="pt">${x.p}</td><td>${M.cammino(finoP, x.t).filter(filtro).slice(-5).map(z => `<span class="f ${z.e}" title="${nome(z.avv)} ${z.gf}-${z.gs}">${z.e}</span>`).join('')}</td><td>${x.g}</td><td>${x.v}</td><td>${x.n}</td><td>${x.s}</td><td>${x.gf}-${x.gs}</td><td>${x.gf - x.gs > 0 ? '+' : ''}${x.gf - x.gs}</td></tr>`;
+    }).join('');
+  };
+  $('modi').innerHTML = MODI.map(x => `<button>${x[0]}</button>`).join('');
+  $('modi').onclick = e => { const b = e.target.closest('button'); if (b) { modo = [...$('modi').children].indexOf(b); tabella() } };
+  $('gr').max = G; $('gr').value = G; $('gr').oninput = e => { gio = +e.target.value; tabella() }; tabella();
+
+  // Scudetto
+  const vive = C.filter(r => r.p + 3 * (TOT - r.g) >= capo.p).length;
+  $('reg').innerHTML = T.deciso ? `<p><span class="num">Fatta</span>Nessuno può più raggiungerla.</p>` : `<p><span class="num">${T.manca} punti</span>È quanto manca per la certezza matematica. Conta sia i punti che fa ${art(nome(capo.t))} sia quelli che perde per strada ${art(nome(T.rivale.t))}.</p><p><span class="num">${T.fra} giornate</span>Nel caso migliore, vincendole tutte mentre le rivali le perdono. Non prima della ${capo.g + T.fra}ª, intorno ${/^(8|11) /.test(giorno(gg)) ? "all'" : 'al '}${giorno(gg)}.</p><p><span class="num">${vive} squadre</span>${vive === N ? `Possono ancora vincere, almeno in teoria: perfino ${art(nome(C[N - 1].t))}, che è in fondo, può arrivare a ${C[N - 1].p + 3 * (TOT - C[N - 1].g)} punti.` : 'Possono ancora superare i punti che la prima ha oggi.'}</p>`;
+  const tetto = T.prima.p + 3 * T.restano, lun = C.filter((r, i) => i < 6 || Z.pos[r.t][0] >= .002);
+  $('corsa').innerHTML = lun.map(r => { const mx = r.p + 3 * (TOT - r.g); return `<div class="cor">${sq(r.t)}<div class="pista"><i class="fa" style="width:${mx / tetto * 100}%"></i><i class="gi" style="width:${r.p / tetto * 100}%"></i><span>${r.p}</span><em style="right:calc(${100 - mx / tetto * 100}% + 8px)">${mx}</em></div><span class="q">${pct(Z.pos[r.t][0])}</span></div>` }).join('');
+  const ritmo = () => {
+    const v = +$('rp').value, fin = Math.round(capo.p + v * T.restano);
+    $('rl').innerHTML = `Se ${art(nome(capo.t))} fa <b>${dec(v, 2)} punti a partita</b> (finora ${dec(capo.p / capo.g, 2)}), chiude a <b>${fin}</b>. Per superarla servono:`;
+    $('ritmo').innerHTML = C.slice(1, 6).map(r => {
+      const k = TOT - r.g, s = Math.max(0, fin + 1 - r.p), no = s > 3 * k; let w = Math.floor(s / 3), pari = s - 3 * w; if (w + pari > k) { w = Math.min(k, w + 1); pari = 0 }
+      const per = k - w - pari;
+      return `<div class="r ${no ? 'no' : ''}">${sq(r.t)}<div class="bb"><i style="width:${Math.min(100, s / 3 / k * 100)}%"></i></div><p>${no ? 'Non basta vincerle tutte' : `<b>${s} punti su ${3 * k}</b>: per esempio ${w} ${w === 1 ? 'vittoria' : 'vittorie'}${pari ? ` e ${pari} ${pari === 1 ? 'pareggio' : 'pareggi'}` : ''}, ${per > 1 ? `può perderne ${per}` : per ? 'può perderne una' : 'senza perderne nessuna'}`}</p></div>`;
+    }).join('');
+  };
+  $('rp').oninput = ritmo; ritmo();
+
+  // Macchina del tempo: per ogni giornata si simula il resto conoscendo solo i risultati di allora
+  const serie = []; let mt = G;
+  const COL = ['light-dark(#0b47b8,#86b0ff)', 'light-dark(#d4490f,#ff9a62)', 'light-dark(#0b7d61,#4fd3ae)', 'light-dark(#8a2fb0,#d79bf2)', 'light-dark(#8a6a00,#e6c34a)'];
+  const calcola = g => {
+    if (g < G) { serie.push(M.simula(P.map(p => p[0] <= g ? p : p.slice(0, 4)), N, { giri: 2000 }).pos.map(x => x[0])); return setTimeout(calcola, 0, g + 1) }
+    serie.push(Z.pos.map(x => x[0]));
+    const mx = t => Math.max(...serie.map(v => v[t])), chi = [capo.t, ...C.map(r => r.t).filter(t => t !== capo.t).sort((a, b) => Z.pos[b][0] - Z.pos[a][0]).slice(0, 4)];
+    const salti = serie.slice(1).map((v, i) => [v[capo.t] - serie[i][capo.t], i + 2]).sort((a, b) => b[0] - a[0])[0];
+    const pr = serie.map(v => v.indexOf(Math.max(...v))), ult = pr.findLastIndex(t => t !== capo.t), sempre = ult < 0;
+    const vinta = salti && salti[0] > 0 && P.find(p => p[0] === salti[1] && M.giocata(p) && (p[1] === capo.t || p[2] === capo.t));
+    $('mt').textContent = `Probabilità di scudetto con i soli risultati di quel momento. ${sempre ? `${Art(nome(capo.t))} è favorita dalla prima giornata.` : ult < G - 1 ? `${Art(nome(capo.t))} è la favorita senza interruzioni dalla ${ult + 2}ª giornata.` : ''} ${vinta ? `Il suo salto più grande è alla ${salti[1]}ª, quella di ${nome(vinta[1])}-${nome(vinta[2])} ${vinta[4]}-${vinta[5]}: +${Math.round(salti[0] * 100)} punti percentuali.` : ''}`;
+    const dis = () => {
+      const W = $('mg4').clientWidth, H = $('mg4').clientHeight, dx = 96, top = Math.max(.3, Math.ceil(Math.max(...chi.map(mx)) * 10) / 10), x = g => 40 + g * (W - 40 - dx) / Math.max(1, G - 1), y = v => 12 + (1 - v / top) * (H - 42);
+      const et = chi.map((t, i) => ({ t, i, y: y(serie[G - 1][t]) })).sort((a, b) => a.y - b.y); et.forEach((e, i) => { if (i) e.y = Math.max(e.y, et[i - 1].y + 16) });
+      for (let i = et.length - 1, lim = H - 30; i >= 0; i--) { et[i].y = Math.min(et[i].y, lim); lim = et[i].y - 16 }
+      $('mg4').setAttribute('viewBox', `0 0 ${W} ${H}`);
+      $('mg4').innerHTML = [0, .5, 1].map(k => `<path d="M40 ${y(k * top)}H${W - dx}" stroke="var(--line)"/><text x="0" y="${y(k * top) + 4}">${Math.round(k * top * 100)}%</text>`).join('') + [1, Math.ceil(G / 2), G].map(g => `<text x="${x(g - 1)}" y="${H - 6}" text-anchor="middle">${g}ª</text>`).join('') +
+        `<path d="M${x(mt - 1)} 12V${H - 30}" stroke="var(--soft)" stroke-dasharray="4 4"/>` + chi.map((t, i) => `<path d="M${serie.map((v, g) => x(g) + ' ' + y(v[t])).join('L')}" fill="none" style="stroke:${COL[i]}" stroke-width="${i ? 2.5 : 4.5}" stroke-linejoin="round"/><circle cx="${x(mt - 1)}" cy="${y(serie[mt - 1][t])}" r="5" style="fill:${COL[i]}"/>`).reverse().join('') + et.map(e => `<text x="${W - dx + 12}" y="${e.y + 4}" style="fill:${COL[e.i]};font-size:14px">${nome(e.t)}</text>`).join('');
+      $('ml').textContent = `Dopo la ${mt}ª giornata`;
+      $('tl4').innerHTML = chi.map((t, i) => [t, i]).sort((a, b) => serie[mt - 1][b[0]] - serie[mt - 1][a[0]]).map(([t, i]) => `<div style="--k:${COL[i]}"><span>${nome(t)}</span><span class="tn">${pct(serie[mt - 1][t])}</span></div>`).join('');
+    };
+    $('mr').oninput = e => { mt = +e.target.value; dis() }; dis(); su($('mg4'), dis);
+  };
+  $('mr').max = G; $('mr').value = G; setTimeout(calcola, 300, 1);
+
+  // Schedina
+  let segni = leggi('a27-segni', {}), sg = Math.min(TOT, Math.min(...P.filter(p => !M.giocata(p)).map(p => p[0]), TOT));
+  const ch = p => p[0] + '-' + p[1] + '-' + p[2], MIN = sg; let atteso;
+  const ipotesi = () => P.map(p => { const s = !M.giocata(p) && segni[ch(p)]; return s ? [p[0], p[1], p[2], p[3], s === '2' ? 0 : 1, s === '1' ? 0 : 1] : p });
+  const nuova = () => {
+    const H = ipotesi(), n = P.filter(p => !M.giocata(p) && segni[ch(p)]).length, c = n ? M.classifica(H, N) : C, z = n ? M.simula(H, N, { giri: 3000, f: F }) : Z;
+    $('pt').textContent = n ? 'Andrebbe così' : 'La situazione di oggi';
+    const a = c[0], dq = z.pos[capo.t][0] - Z.pos[capo.t][0];
+    $('pd').textContent = n ? `Con ${n} ${n === 1 ? 'risultato' : 'risultati'}: ${art(nome(a.t))} in testa a ${a.p}, +${a.p - c[1].p} ${sul(nome(c[1].t))}. Scudetto ${al(nome(capo.t))}: da ${pct(Z.pos[capo.t][0])} a ${pct(z.pos[capo.t][0])}.` : 'Segna un risultato e la classifica si muove.';
+    $('pv').innerHTML = '<div class="pv h"><span></span><span></span><span></span><span>Punti</span><span class="tn">Scudetto</span></div>' + c.map((r, i) => { const d = posto[r.t] - i; return `<div class="pv"><span class="tn">${i + 1}</span><span class="mv ${d > 0 ? 'u' : d < 0 ? 'd' : ''}">${d > 0 ? '▲' + d : d < 0 ? '▼' + -d : ''}</span>${sq(r.t)}<b class="tn">${r.p}</b><span class="tn">${z.pos[r.t][0] ? pct(z.pos[r.t][0]) : '–'}</span></div>` }).join('');
+  };
+  const scheda = () => {
+    const l = P.filter(p => p[0] === sg).sort((a, b) => (a[3] + (a[6] || '')).localeCompare(b[3] + (b[6] || '')));
+    $('sg').textContent = `${sg}ª giornata`; $('gp').disabled = sg <= MIN; $('gn').disabled = sg >= TOT;
+    $('pa').innerHTML = l.map(p => {
+      const t = `<b>${nome(p[1])}–${nome(p[2])}</b>`;
+      if (M.giocata(p)) return `<div class="pa">${t}<span class="ris">${p[4]}-${p[5]}</span><small>già giocata</small></div>`;
+      const u = M.unoXdue(F, p[1], p[2]), s = segni[ch(p)];
+      return `<div class="pa" data-k="${ch(p)}">${t}<small>${esc(quando(p))}</small><div class="ux">${['1', 'X', '2'].map((x, i) => `<button data-s="${x}" aria-pressed="${s === x}" aria-label="${nome(p[1])}-${nome(p[2])}: ${x}">${x}<small>${Math.round(u[i] * 100)}%</small></button>`).join('')}</div></div>`;
+    }).join('');
+  };
+  const dopo = () => { salva('a27-segni', segni); clearTimeout(atteso); atteso = setTimeout(nuova, 30) };
+  $('pa').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.closest('.pa').dataset.k; if (segni[k] === b.dataset.s) delete segni[k]; else segni[k] = b.dataset.s; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', segni[k] === x.dataset.s)); dopo() };
+  const riempi = f => { for (const p of P) if (p[0] === sg && !M.giocata(p)) segni[ch(p)] = '1X2'[f(M.unoXdue(F, p[1], p[2]))]; scheda(); dopo() };
+  $('fav').onclick = () => riempi(u => u.indexOf(Math.max(...u))); $('sop').onclick = () => riempi(u => u.indexOf(Math.min(...u)));
+  $('sor').onclick = () => riempi(u => { const r = Math.random(); return r < u[0] ? 0 : r < u[0] + u[1] ? 1 : 2 });
+  $('can').onclick = () => { segni = {}; scheda(); dopo() };
+  $('gp').onclick = () => { sg--; scheda() }; $('gn').onclick = () => { sg++; scheda() };
+  scheda(); nuova();
+
+  // TV e orari
+  const prog = P.filter(p => p[6]).sort((a, b) => istante(a) - istante(b)), gt = [...new Set(prog.map(p => p[0]))].sort((a, b) => a - b);
+  const durata = 115 * 6e4, prossima = () => prog.find(p => !M.giocata(p) && istante(p) > Date.now());
+  let tg = (prossima() || prog[prog.length - 1])?.[0];
+  const mio = Intl.DateTimeFormat().resolvedOptions().timeZone, ZONE = [['Europe/Rome', 'Italia'], ['Europe/London', 'Londra'], ['America/New_York', 'New York'], ['America/Chicago', 'Chicago'], ['America/Los_Angeles', 'Los Angeles'], ['America/Sao_Paulo', 'San Paolo'], ['America/Argentina/Buenos_Aires', 'Buenos Aires'], ['Asia/Dubai', 'Dubai'], ['Asia/Shanghai', 'Pechino'], ['Asia/Tokyo', 'Tokyo'], ['Australia/Sydney', 'Sydney']];
+  const canali = p => `<span class="ch"><span>DAZN</span>${/Sky/.test(p[7]) ? '<span class="sk">Sky e NOW</span>' : /\?/.test(p[7]) ? '<small>Sky da confermare</small>' : ''}</span>`;
+  const ora = p => new Date(istante(p)).toLocaleTimeString('it', { hour: '2-digit', minute: '2-digit', timeZone: fuso }), dì = p => new Date(istante(p)).toLocaleDateString('it', { weekday: 'long', day: 'numeric', month: 'long', timeZone: fuso });
+  const tv = () => {
+    const x = prossima(), f = $('tf').value, tutte = tg === 0;
+    const scelte = prog.filter(p => (tutte || p[0] === tg) && (f === '' || (f === 'sky' ? /Sky/.test(p[7]) : p[1] === +f || p[2] === +f)));
+    $('np').innerHTML = x ? `<span class="num">${nome(x[1])}–${nome(x[2])}</span><p>È la prossima partita: <b>${dì(x)} alle ${ora(x)}</b>, su ${/Sky/.test(x[7]) ? 'DAZN, Sky e NOW' : 'DAZN'}.</p>` : '<p>I prossimi orari non sono ancora stati fissati.</p>';
+    document.querySelectorAll('#tg button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.g === tg));
+    const gg = new Map(); for (const p of scelte) { const k = dì(p); if (!gg.has(k)) gg.set(k, []); gg.get(k).push(p) }
+    $('tl').innerHTML = [...gg].map(([k, l]) => `<div class="gd"><header><h3>${k}</h3><p>${[...new Set(l.map(p => p[0]))].join('ª e ')}ª giornata</p></header><div>${l.map(p => {
+      const t = Date.now() - istante(p), st = M.giocata(p) ? `${p[4]}-${p[5]}` : t > durata ? 'finita' : t > 0 ? 'in corso' : '';
+      return `<div class="tm ${st && st !== 'in corso' ? 'fa' : ''}"><span class="num">${ora(p)}</span><span class="sf">${sq(p[1])}${sq(p[2])}${st ? `<small>${st}</small>` : ''}</span>${canali(p)}</div>`;
+    }).join('')}</div></div>`).join('') || '<p>Nessuna partita con questa scelta. Prova un\'altra giornata.</p>';
+    const u = gt[gt.length - 1];
+    $('tn').textContent = `I canali valgono per l'Italia. ${u < TOT ? `La Lega ha fissato gli orari fino alla ${u}ª giornata: dalla ${u + 1}ª in poi non sono ancora usciti. ` : ''}Date e orari possono cambiare.`;
+  };
+  $('tg').innerHTML = gt.map(g => `<button data-g="${g}">${g}ª</button>`).join('') + '<button data-g="0">Tutte</button>';
+  $('tg').onclick = e => { const b = e.target.closest('button'); if (b) { tg = +b.dataset.g; tv() } };
+  $('tf').insertAdjacentHTML('beforeend', '<optgroup label="Una squadra">' + [...Array(N).keys()].sort((a, b) => nome(a).localeCompare(nome(b))).map(t => `<option value="${t}">${nome(t)}</option>`).join('') + '</optgroup>');
+  // Scegliendo una squadra si vedono tutte le sue partite già fissate
+  $('tf').onchange = () => { if ($('tf').value) tg = 0; tv() };
+  $('tz').innerHTML = `<option value="">Il tuo fuso (${esc((ZONE.find(z => z[0] === mio) || [0, mio.split('/').pop().replace(/_/g, ' ')])[1])})</option>` + ZONE.filter(z => z[0] !== mio).map(z => `<option value="${z[0]}">${z[1]}</option>`).join('');
+  $('tz').onchange = () => { fuso = $('tz').value || undefined; testa(); scheda(); scegli(); tv() };
+  tv(); setInterval(tv, 6e4);
+
+  // Difficoltà del calendario: punti che farebbe una squadra media contro quell'avversaria, in casa o fuori
+  const FM = { ...F, att: [...F.att, 1], dif: [...F.dif, 1] }, attesi = (a, casa) => { const u = casa ? M.unoXdue(FM, N, a) : M.unoXdue(FM, a, N); return 3 * u[casa ? 0 : 2] + u[1] };
+  const scala = [...Array(N).keys()].flatMap(t => [attesi(t, true), attesi(t, false)]).sort((a, b) => b - a), sog = [.2, .4, .6, .8].map(k => scala[Math.round(k * 2 * N)]), grado = v => 1 + sog.filter(x => v <= x).length;
+  const cal = C.map(r => { const l = P.filter(p => !M.giocata(p) && (p[1] === r.t || p[2] === r.t)).sort(M.perData).slice(0, 6).map(p => { const casa = p[1] === r.t, a = casa ? p[2] : p[1]; return { a, casa, g: p[0], v: attesi(a, casa) } }); return { t: r.t, l, m: somma(l.map(x => x.v)) / (l.length || 1) } });
+  const fac = [...cal].sort((a, b) => b.m - a.m); let ord = 0;
+  const calend = () => {
+    const pari = cal.every(x => x.l.length === cal[0].l.length && x.l.every((y, i) => y.g === cal[0].l[i].g)), posf = t => fac.findIndex(x => x.t === t) + 1, alp = n => (n === 8 || n === 11 ? "all'" : 'al ') + n + '°';
+    $('ct').textContent = cal[0].l.length ? `Le prossime ${cal[0].l.length} avversarie di ogni squadra. La strada più facile è quella ${il(nome(fac[0].t))}, la più dura quella ${il(nome(fac[N - 1].t))}. Dal più facile al più difficile, il calendario ${il(nome(capo.t))} è ${alp(posf(capo.t))} posto su ${N}, quello ${il(nome(sec.t))} ${alp(posf(sec.t))}.` : 'Campionato finito.';
+    [...$('co').children].forEach((b, i) => b.setAttribute('aria-pressed', i === ord));
+    $('cl').innerHTML = `<div class="cg h"><span></span>${cal[0].l.map(y => `<span>${pari ? y.g + 'ª' : ''}</span>`).join('')}<span>Media</span></div>` + (ord ? cal : fac).map(x => `<div class="cg">${sq(x.t)}${x.l.map(y => `<div class="ce d${grado(y.v)}" title="${nome(y.a)} ${y.casa ? 'in casa' : 'fuori'}, ${y.g}ª giornata">${S[y.a][1]}<small>${y.casa ? 'casa' : 'fuori'}</small></div>`).join('')}<span class="tt">${dec(x.m, 2)}</span></div>`).join('');
+  };
+  $('co').onclick = e => { const b = e.target.closest('button'); if (b) { ord = [...$('co').children].indexOf(b); calend() } }; calend();
+
+  // La tua squadra
+  const alf = [...Array(N).keys()].sort((a, b) => nome(a).localeCompare(nome(b))), op = alf.map(t => `<option value="${t}">${nome(t)}</option>`).join('');
+  const storia = Array.from({ length: G }, (_, g) => { const c = M.classifica(P, N, 'tutte', g + 1), r = []; c.forEach((x, i) => r[x.t] = i + 1); return r });
+  $('st').innerHTML = op; $('st').value = leggi('a27-sq', capo.t);
+  if (!$('st').value) $('st').value = capo.t;
+  const linea = () => {
+    const t = +$('st').value, W = $('an').clientWidth, H = $('an').clientHeight, x = g => 30 + g * (W - 48) / Math.max(1, G - 1), y = p => 12 + (p - 1) * (H - 40) / (N - 1), v = storia.map(r => r[t]);
+    $('an').setAttribute('viewBox', `0 0 ${W} ${H}`);
+    $('an').innerHTML = [1, 4, 10, 17, 20].map(p => `<path d="M30 ${y(p)}H${W}" stroke="var(--line)"/><text x="0" y="${y(p) + 4}">${p}°</text>`).join('') + `<path d="M${v.map((p, g) => x(g) + ' ' + y(p)).join('L')}" fill="none" stroke="var(--azt)" stroke-width="3" stroke-linejoin="round"/>` + v.map((p, g) => `<circle cx="${x(g)}" cy="${y(p)}" r="4.5" fill="var(--azt)"/>`).join('') + [0, Math.floor((G - 1) / 2), G - 1].map((g, i) => `<text x="${x(g)}" y="${H - 2}" text-anchor="${i === 2 ? 'end' : 'middle'}">${g + 1}ª</text>`).join('');
+  };
+  const scegli = () => {
+    const t = +$('st').value, r = C[posto[t]], i = posto[t], z = Z.pos[t], re = q(t, N - 3, N), ca = M.cammino(P, t);
+    $('sm').innerHTML = mg(t);
+    const ob = i < 7 ? `Scudetto ${pct(z[0])}, prime quattro ${pct(q(t, 0, 4))}.` : re > .02 ? `Rischio retrocessione ${pct(re)}.` : `Prime sei ${pct(q(t, 0, 6))}, retrocessione ${pct(re)}.`;
+    $('ss').innerHTML = `<b>${i + 1}° posto con ${r.p} punti</b>${i ? `, a ${capo.p - r.p} dalla prima` : ''}. ${ob} Finirà con circa ${Math.round(Z.media[t])} punti: può farne da ${r.p} a ${r.p + 3 * (TOT - r.g)}.`;
+    const mx = Math.max(...z); $('is').innerHTML = z.map((v, k) => `<div class="${k < 4 ? 'a' : k > N - 4 ? 'z' : ''}"><span>${v >= .045 ? Math.round(v * 100) : ''}</span><i style="height:${v / mx * 74}%"></i><span>${k + 1}</span></div>`).join('');
+    $('ul').innerHTML = ca.slice(-5).reverse().map(x => `<div class="li"><span class="f ${x.e}">${x.e}</span><span>${nome(x.avv)}<small>${x.casa ? 'in casa' : 'fuori'}, ${giorno(x.p[3])}</small></span><span class="ris">${x.gf}-${x.gs}</span></div>`).join('');
+    $('pr').innerHTML = P.filter(p => !M.giocata(p) && (p[1] === t || p[2] === t)).sort(M.perData).slice(0, 5).map(p => { const c = p[1] === t, a = c ? p[2] : p[1], u = M.unoXdue(F, p[1], p[2])[c ? 0 : 2]; return `<div class="li">${mg(a)}<span>${nome(a)}<small>${c ? 'in casa' : 'fuori'}, ${esc(quando(p))}</small></span><span><b>${pct(u)}</b><small>vince</small></span></div>` }).join('') || '<p>Campionato finito.</p>';
+    linea();
+  };
+  $('st').onchange = () => { salva('a27-sq', +$('st').value); scegli() }; scegli(); su($('an'), linea);
+
+  // Cose strane: tutte calcolate dai risultati
+  const c = [], R = p => `${nome(p[1])}-${nome(p[2])} ${p[4]}-${p[5]}`, lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
+  const gemelle = []; for (const r of C) { const k = r.v + '-' + r.n + '-' + r.s, g = gemelle.find(x => x.k === k); g ? g.t.push(r.t) : gemelle.push({ k, t: [r.t] }) }
+  const tri = (() => { const mm = new Map(); for (const p of fatte) { const k = p[4] + '-' + p[5]; if (p[4] === p[5] && p[4] > 2) { if (!mm.has(k)) mm.set(k, []); mm.get(k).push(p) } } for (const [k, l] of mm) for (const a of l) for (const b of l) for (const d of l) { const s = new Set([a, b, d].flatMap(p => [p[1], p[2]])); if (a !== b && b !== d && a !== d && s.size === 3 && new Set([a, b, d].map(p => [p[1], p[2]].sort().join())).size === 3) return { k, l: [a, b, d], s: [...s], tot: l.length } } })();
+  if (tri) c.push([tri.k, 'Il triangolo impossibile', `${lista(tri.s.map(nome))} si sono affrontate tutte tra loro, e ogni volta è finita ${tri.k}. ${tri.tot === 3 ? `In tutto il resto del campionato un ${tri.k} non si è mai visto.` : ''}`]);
+  const gm = gemelle.filter(x => x.t.length > 1);
+  if (gm.length) c.push([gm.length, gm.length === 1 ? 'Una coppia di gemelle' : 'Coppie di gemelle', `Stesse vittorie, stessi pareggi, stesse sconfitte: ${lista(gm.map(x => x.t.map(nome).join(' e ')).map(x => x)).replace(/ e (\S+ e \S+)$/, ', e poi $1')}.`]);
+  const att = [...C].sort((a, b) => b.gf - a.gf)[0];
+  if (att.t !== capo.t) c.push([att.gf, 'Segnare di più non basta', `${Art(nome(att.t))} ha il miglior attacco, con ${att.gf} gol contro i ${capo.gf} ${il(nome(capo.t))}, ma è a ${capo.p - att.p} punti dalla vetta. Ne ha subiti ${att.gs} contro ${capo.gs}.`]);
+  const imb = C.filter(r => r.s === 0); if (imb.length) c.push([0, imb.length === 1 ? 'Mai battuta' : 'Mai battute', `${lista(imb.map(r => Art(nome(r.t))))} non ${imb.length === 1 ? 'ha' : 'hanno'} ancora perso. In 38 giornate ci è riuscita solo la Juventus, nel 2011-12.`]);
+  const gp = r => (r.gf + r.gs) / r.g, pazza = [...C].sort((a, b) => gp(b) - gp(a)), fol = pazza[0], noi = pazza[N - 1];
+  c.push([dec(gp(fol)), 'Il biglietto meglio speso', `Sono i gol a partita, fatti e subiti, di chi guarda ${art(nome(fol.t))}. Con ${art(nome(noi.t))} se ne vedono ${dec(gp(noi))}.`]);
+  const sor = fatte.map(p => p[4] === p[5] ? [0] : p[4] > p[5] ? [posto[p[1]] - posto[p[2]], p] : [posto[p[2]] - posto[p[1]], p]).sort((a, b) => b[0] - a[0])[0];
+  const vin = sor[1][4] > sor[1][5] ? sor[1][1] : sor[1][2], per = vin === sor[1][1] ? sor[1][2] : sor[1][1];
+  c.push([sor[0], 'La sorpresa più grande', `Sono i posti in classifica che separano oggi ${art(nome(vin))} (${posto[vin] + 1}° posto) e ${art(nome(per))} (${posto[per] + 1}° posto). Eppure è finita ${R(sor[1])}.`]);
+  const tp = Math.max(...fatte.map(p => p[4] + p[5])), mat = fatte.filter(p => p[4] + p[5] === tp).sort(M.perData);
+  c.push([tp, 'Il record di gol in una partita', `È successo ${mat.length === 1 ? 'una volta' : mat.length + ' volte'}: ${lista(mat.map(R))}.`]);
+  const pm = Math.min(...C.map(r => r.n)), px = Math.max(...C.map(r => r.n)), ap = C.filter(r => r.n === pm), am = C.filter(r => r.n === px);
+  c.push([pm, 'Allergiche al pareggio', `${lista(ap.map(r => Art(nome(r.t)).replace(/^./, (x) => r === ap[0] ? x : x.toLowerCase())))}: ${pm === 0 ? 'nessun pareggio' : pm === 1 ? 'un solo pareggio' : pm + ' pareggi'} in ${ap[0].g} partite. Chi pareggia di più è ${lista(am.map(r => art(nome(r.t))))}, a quota ${px}.`]);
+  let kk = 0, sm = 0; while (kk < N && sm + C[N - 1 - kk].p < capo.p) sm += C[N - 1 - kk++].p;
+  if (kk > 1) c.push([`${capo.p} a ${sm}`, 'Una contro ' + kk, `${Art(nome(capo.t))} da sola ha più punti di ${lista(C.slice(N - kk).map(r => nome(r.t)))} messe insieme.`]);
+  const sec2 = t => { const a = M.cammino(P, t).reverse(); let w = 0, l = 0; while (a[l] && a[l].e !== 'V') l++; while (a[w] && a[w].e !== 'P') w++; return { t, l, w } }, se = C.map(r => sec2(r.t)), dig = se.reduce((a, b) => b.l > a.l ? b : a), str = se.filter(x => C[posto[x.t]].s > 0).reduce((a, b) => b.w > a.w ? b : a);
+  c.push([dig.l, 'La serie nera', `Partite di fila senza vincere per ${art(nome(dig.t))}. La serie buona più lunga, tra chi ha già perso almeno una volta, è ${il(nome(str.t))}: ${str.w} senza sconfitte.`]);
+  const casa = fatte.filter(p => p[4] > p[5]).length, fuo = fatte.filter(p => p[4] < p[5]).length;
+  c.push([pct(fuo / fatte.length), 'Fuori casa si vince spesso', `È la quota di partite vinte da chi gioca fuori: ${fuo}, contro ${casa} vittorie in casa e ${fatte.length - casa - fuo} pareggi.`]);
+  if (fuo < casa * .7) c.pop();
+  $('cs').innerHTML = c.map(x => `<div class="c"><span class="num">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('');
+
+  // Proprietà transitiva
+  $('c1').innerHTML = $('c2').innerHTML = op; $('c1').value = C[N - 1].t; $('c2').value = sec.t;
+  const cat = () => {
+    const a = +$('c1').value, b = +$('c2').value, r = a === b ? [] : M.catena(P, a, b);
+    $('cr').innerHTML = a === b ? '<p>Più forte di sé stessa? Scegli due squadre diverse.</p>' : !r ? `<p>Niente da fare: ${C[posto[b]].s === 0 ? `${art(nome(b))} non ha mai perso, quindi non c'è modo di dimostrarlo.` : C[posto[a]].v === 0 ? `${art(nome(a))} non ha ancora vinto.` : 'nessuna catena di vittorie le collega.'}</p>` : `<p>${r.length === 1 ? 'Facile, l\'ha proprio battuta:' : `Dimostrato in ${r.length} passaggi:`}</p><ol>` + r.map(x => `<li>${sq(x.v)}<span>${R(x.p)}</span></li>`).join('') + `<li>${sq(b)}</li></ol>`;
+  };
+  $('c1').onchange = $('c2').onchange = cat; $('cx').onclick = () => { const a = $('c1').value; $('c1').value = $('c2').value; $('c2').value = a; cat() }; cat();
+
+  // Storia
+  const Y = D.storia, gs1 = capo.g, g1 = gs1 - 1, van = capo.p - sec.p, vinse = Y.filter(y => y.l[g1][0] === y.c).length, grandi = Y.filter(y => y.l[g1][1] >= van), gv = grandi.filter(y => y.l[g1][0] === y.c).length;
+  const cp = storia.map((_, g) => M.classifica(P, N, 'tutte', g + 1).find(x => x.t === capo.t).p).slice(0, gs1); let att13 = -1;
+  $('sp').textContent = `Negli ultimi ${Y.length} campionati chi era in testa dopo ${gs1} giornate ha vinto ${vinse} volte.` + (grandi.length ? ` Con almeno ${van} ${van === 1 ? 'punto' : 'punti'} di vantaggio, come oggi: ${gv} su ${grandi.length}.` : '') + ` Qui sotto i punti ${il(nome(capo.t))} a confronto con quelli dei campioni.`;
+  const grafico = () => {
+    const W = $('gs').clientWidth, H = $('gs').clientHeight, x = g => 32 + g * (W - 32 - 84) / (TOT - 1), mx = 105, y = p => H - 26 - p / mx * (H - 40), pz = v => 'M' + v.map((p, g) => x(g) + ' ' + y(p)).join('L');
+    const ult = Y[att13], rec = Y.reduce((a, b) => b.p[37] > a.p[37] ? b : a), min = Y.reduce((a, b) => b.p[37] < a.p[37] ? b : a);
+    $('gs').setAttribute('viewBox', `0 0 ${W} ${H}`);
+    $('gs').innerHTML = [0, 25, 50, 75, 100].map(p => `<path d="M32 ${y(p)}H${W - 84}" stroke="var(--line)"/><text x="0" y="${y(p) + 4}">${p}</text>`).join('') + [1, 10, 19, 28, 38].map(g => `<text x="${x(g - 1)}" y="${H - 4}" text-anchor="middle">${g}ª</text>`).join('') +
+      Y.map(s => `<path d="${pz(s.p)}" fill="none" stroke="var(--soft)" stroke-opacity=".38" stroke-width="1.5"/>`).join('') + (ult ? `<path d="${pz(ult.p)}" fill="none" stroke="var(--red)" stroke-width="3"/>` : '') + `<path d="${pz(cp)}" fill="none" stroke="var(--azt)" stroke-width="5" stroke-linecap="round"/><circle cx="${x(g1)}" cy="${y(capo.p)}" r="7" fill="var(--azt)"/><text x="${x(g1) - 12}" y="${y(capo.p) - 10}" text-anchor="end" style="fill:var(--azt);font-size:16px">${nome(capo.t)} ${capo.p}</text>` +
+      (ult ? [ult] : [rec, min]).map(s => `<text x="${x(37) + 6}" y="${y(s.p[37]) + 4}"${ult ? ' style="fill:var(--red)"' : ''}>${s.p[37]} (${s.s.slice(2)})</text>`).join('');
+    const pos = Y.filter(s => s.p[g1] > capo.p).length;
+    $('ro').textContent = ult ? `${ult.c} ${ult.s}: ${ult.p[g1]} punti dopo ${gs1} giornate, ${ult.p[37]} alla fine.` : `Dopo ${gs1} giornate ${pos === 0 ? `nessuno dei ${Y.length} campioni aveva più punti` : pos === 1 ? `solo un campione su ${Y.length} aveva più punti` : `${pos} campioni su ${Y.length} avevano più punti`}. Tocca un campionato per confrontarlo.`;
+  };
+  $('an13').innerHTML = Y.map((s, i) => { const l = s.l[g1], ok = l[0] === s.c; return `<button aria-pressed="false" data-i="${i}"><b>${s.s}</b><span>${l[1] ? `${l[0]} in testa, +${l[1]}` : `${l[0]} in testa a pari punti`}<br><small class="${ok ? '' : 'ko'}">${ok ? 'e ha vinto' : 'ma ha vinto ' + art(s.c)}</small></span></button>` }).reverse().join('');
+  $('an13').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; att13 = att13 === i ? -1 : i; $('an13').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === att13)); grafico() };
+  su($('gs'), grafico);
+  const ud = [...fatte].sort((a, b) => a[3] + (a[6] || '') < b[3] + (b[6] || '') ? -1 : 1).pop();
+  $('agg').textContent = `Ultimo risultato inserito: ${R(ud)}, ${giorno(ud[3])} (${ud[0]}ª giornata). I risultati arrivano da soli, di solito entro un'ora o due dalla fine della partita. Per le date non ancora fissate è indicata la domenica del turno.`;
+}
+// Torna su: compare dopo la prima schermata
+const sali = () => { $('up').hidden = scrollY < innerHeight * .8 };
+addEventListener('scroll', sali, { passive: true }); sali();
+$('up').onclick = () => { scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); $('h1').focus({ preventScroll: true }) };
+fetch('dati.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json() }).then(avvia).catch(e => { console.error(e); $('hs').textContent = 'Non riesco a caricare i dati. Ricarica la pagina tra poco.' });
+}
+</script>
+</body></html>
