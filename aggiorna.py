@@ -37,8 +37,7 @@ def da_espn(squadre):
     """{(casa, ospite): {quando, gol, rinviata}} per tutta la stagione, un mese alla volta."""
     partite = {}
     for anno, mese in [(2026, m) for m in range(8, 13)] + [(2027, m) for m in range(1, 7)]:
-        fine = date(anno + mese // 12, mese % 12 + 1, 1) - timedelta(days=1)
-        for e in json.loads(leggi(f"{ESPN}{anno}{mese:02}01-{fine:%Y%m%d}")).get("events", []):
+        for e in json.loads(leggi(f"{ESPN}{anno}{mese:02}")).get("events", []):
             g = e["competitions"][0]
             lati = {c["homeAway"]: c for c in g["competitors"]}
             try:
