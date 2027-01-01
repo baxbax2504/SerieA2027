@@ -4,22 +4,25 @@ Fonte principale: calendario pubblico di ESPN. Di riserva, solo per i risultati:
 Lo lancia GitHub Actions; a mano: python aggiorna.py
 Una partita: [giornata, casa, ospite, data, gol casa, gol ospite, ora italiana, TV]. Senza gol = da giocare.
 """
-import csv, io, json, re, sys, urllib.request
+import csv, io, json, re, urllib.error, urllib.request
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 FILE = Path(__file__).parent / "dati.json"
-ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?limit=500&dates="
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates="
 CSV = "https://www.football-data.co.uk/mmz4281/2627/I1.csv"
 ROMA = ZoneInfo("Europe/Rome")
 
 
 def leggi(url):
     r = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (SerieA2027)"})
-    with urllib.request.urlopen(r, timeout=40) as f:
-        return f.read()
+    try:
+        with urllib.request.urlopen(r, timeout=40) as f:
+            return f.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{e.code} da {url}: {e.read()[:200]!r}") from e
 
 
 def indice(nome, squadre):
