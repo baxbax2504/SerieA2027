@@ -1,4 +1,4 @@
-{"aggiornato":"2027-01-01","squadre":[["Atalanta","ATA",1,"#1f74bd","#14161a"],["Bologna","BOL",1,"#b01e2b","#1b2f4b"],["Cagliari","CAG",2,"#b5122b","#10264f"],["Como","COM",0,"#1f57b5","#ffffff"],["Fiorentina","FIO",0,"#5d2e97","#ffffff"],["Frosinone","FRO",0,"#ffdc1f","#1746a0"],["Genoa","GEN",2,"#c4122f","#12264a"],["Inter","INT",1,"#0b6fc0","#14161a"],["Juventus","JUV",1,"#ffffff","#14161a"],["Lazio","LAZ",0,"#8fd2f7","#ffffff"],["Lecce","LEC",1,"#ffdb00","#d5121e"],["Milan","MIL",1,"#d5121e","#14161a"],["Monza","MON",3,"#e0131f","#ffffff"],["Napoli","NAP",0,"#1aa3dc","#ffffff"],["Parma","PAR",4,"#ffffff","#14161a"],["Roma","ROM",0,"#8f1d2c","#f5b21a"],["Sassuolo","SAS",1,"#00a04e","#14161a"],["Torino","TOR",0,"#7d1d2b","#ffffff"],["Udinese","UDI",2,"#ffffff","#14161a"],["Venezia","VEN",0,"#22252b","#f07f1a"]],
+{"aggiornato":"2027-01-02","squadre":[["Atalanta","ATA",1,"#1f74bd","#14161a"],["Bologna","BOL",1,"#b01e2b","#1b2f4b"],["Cagliari","CAG",2,"#b5122b","#10264f"],["Como","COM",0,"#1f57b5","#ffffff"],["Fiorentina","FIO",0,"#5d2e97","#ffffff"],["Frosinone","FRO",0,"#ffdc1f","#1746a0"],["Genoa","GEN",2,"#c4122f","#12264a"],["Inter","INT",1,"#0b6fc0","#14161a"],["Juventus","JUV",1,"#ffffff","#14161a"],["Lazio","LAZ",0,"#8fd2f7","#ffffff"],["Lecce","LEC",1,"#ffdb00","#d5121e"],["Milan","MIL",1,"#d5121e","#14161a"],["Monza","MON",3,"#e0131f","#ffffff"],["Napoli","NAP",0,"#1aa3dc","#ffffff"],["Parma","PAR",4,"#ffffff","#14161a"],["Roma","ROM",0,"#8f1d2c","#f5b21a"],["Sassuolo","SAS",1,"#00a04e","#14161a"],["Torino","TOR",0,"#7d1d2b","#ffffff"],["Udinese","UDI",2,"#ffffff","#14161a"],["Venezia","VEN",0,"#22252b","#f07f1a"]],
 "partite":[
 [1,18,3,"2026-08-22",1,1],
 [1,7,12,"2026-08-22",4,1],
@@ -164,7 +164,7 @@
 [17,3,10,"2027-01-03",null,null,"15:00","DAZN"],
 [17,15,5,"2027-01-02",null,null,"18:00","DAZN"],
 [17,14,13,"2027-01-03",null,null,"18:00","DAZN+Sky"],
-[17,2,6,"2027-01-02",null,null,"12:30","DAZN"],
+[17,2,6,"2027-01-02",2,1,"12:30","DAZN"],
 [17,17,19,"2027-01-02",null,null,"15:00","DAZN+Sky"],
 [17,12,11,"2027-01-02",null,null,"20:45","DAZN+Sky"],
 [17,7,16,"2027-01-03",null,null,"12:30","DAZN"],
