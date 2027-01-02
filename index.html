@@ -204,6 +204,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--azt);cursor
 #rp1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px}#rp1 .num{font-size:60px;color:var(--azt)}
 #rl1 h4{margin:16px 0 2px;font-size:16px}#rl1 h4:first-child{margin-top:0}
 .gr{display:grid;grid-template-columns:28px minmax(0,1fr) 40px 48px 44px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:4px 0}.gr small{display:block;font-size:13px;color:var(--soft)}.gr>span{text-align:right}.gr>.nn{text-align:left;font-weight:600;line-height:1.25}.gr .fv{font:800 22px/1 "Saira Condensed","Arial Narrow",sans-serif}.gr.ti .fv{color:var(--azt)}.gr button{width:44px;padding:0;font-size:20px}.gr.hd{border:0;font-size:13px;color:var(--soft)}
+#rav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--tint);border-radius:6px;padding:10px 14px;margin-bottom:18px;font-weight:600}#rav[hidden],#rlt[hidden]{display:none}
+.ges{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px;margin-top:36px;border-top:1.5px solid var(--ink);padding-top:22px}.ges p{margin:8px 0 12px;max-width:62ch}#rlt{width:100%}#rvu.ok{background:#c4142a;border-color:#c4142a;color:#fff}
+#rosa .rs{font-size:13px;font-weight:600;min-height:32px;padding:0 4px;margin:3px 0 1px;border:1px solid var(--line)}
+@media(max-width:760px){.ges{grid-template-columns:minmax(0,1fr)}}
 #rm{margin-top:28px}#rm summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}#rm summary::before{content:"+";font-size:24px}#rm[open] summary::before{content:"–"}#rd{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 40px}
 @media(min-width:861px){.rg>:first-child{position:sticky;top:16px}}
 @media(max-width:860px){.rg{grid-template-columns:minmax(0,1fr)}}
@@ -212,9 +216,14 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--azt);cursor
  <h2>La tua rosa</h2>
  <p class="sub" style="margin-bottom:0">I tuoi 25 giocatori, il punteggio di ognuno e la formazione migliore che potevi schierare.</p>
  <p class="av">Voti calcolati da noi con le statistiche delle partite: non sono quelli ufficiali del fantacalcio</p>
- <div class="rt"><label for="rgi">Giornata<select id="rgi"></select></label><label for="rmo">Modulo<select id="rmo"></select></label><button id="rri">Rimetti la rosa di esempio</button></div>
+ <div class="rt"><label for="rgi">Giornata<select id="rgi"></select></label><label for="rmo">Modulo<select id="rmo"></select></label></div>
+ <div id="rav" role="status" hidden></div>
  <div class="rg"><div><div id="rp1"></div><div id="pf"></div><p id="rn" style="margin-top:12px"></p></div><div id="rl1"></div></div>
- <details id="rm" open><summary>Giocatori liberi da aggiungere</summary><div class="rt"><label for="rq">Cerca per nome o squadra<input id="rq" type="search" autocomplete="off" placeholder="Es. Dimarco"></label><label for="rr">Ruolo<select id="rr"><option value="">Tutti</option><option value="P">Portieri</option><option value="D">Difensori</option><option value="C">Centrocampisti</option><option value="A">Attaccanti</option></select></label><button id="rvu">Svuota la rosa</button></div><p id="rc" style="font-size:14px;color:var(--soft)"></p><div id="rd"></div></details>
+ <details id="rm" open><summary>Giocatori liberi da aggiungere</summary><div class="rt"><label for="rq">Cerca per nome o squadra<input id="rq" type="search" autocomplete="off" placeholder="Es. Dimarco"></label><label for="rr">Ruolo<select id="rr"><option value="">Tutti</option><option value="P">Portieri</option><option value="D">Difensori</option><option value="C">Centrocampisti</option><option value="A">Attaccanti</option></select></label><label for="rsq">Squadra<select id="rsq"><option value="">Tutte</option></select></label></div><p id="rc" style="font-size:14px;color:var(--soft)"></p><div id="rd"></div></details>
+ <div class="ges"><div><h3>La tua rosa resta salvata</h3><p>La ritrovi alla prossima visita, su questo dispositivo e con questo browser. In navigazione privata, o se cancelli i dati del browser, si perde. Su iPhone può succedere anche dopo una settimana senza aprire il sito.</p>
+  <p>Per non rischiare, o per usarla su un altro dispositivo, copia il link e tienilo da parte: aprendolo ritrovi la rosa.</p>
+  <div class="row"><button id="rli">Copia il link della mia rosa</button></div><p id="rlm" role="status"></p><input id="rlt" readonly hidden aria-label="Link della rosa"></div>
+  <div><h3>Ricominciare</h3><p>Se sbagli, tocca subito "Annulla": riporta la rosa com'era prima dell'ultimo cambio.</p><div class="row"><button id="rvu">Svuota la rosa</button><button id="rri">Rimetti la rosa di esempio</button></div></div></div>
 </section>
 
 <style>
@@ -251,7 +260,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--azt);cursor
 <footer class="band foot">
  <p id="agg"></p>
  <p>Le probabilità vengono da 10.000 finali di campionato giocati dal computer: la forza di ogni squadra dipende dai gol fatti e subiti finora e dagli avversari incontrati. Non contano infortuni, mercato e coppe: sono una stima, non una previsione certa né un consiglio per scommettere.</p>
- <p>I voti della rosa partono da 6 e cambiano con gol, assist, tiri in porta, falli, cartellini, parate, gol subiti e risultato. Poi si sommano i bonus e malus classici: gol +3, assist +1, rigore parato +3, ammonizione -0,5, espulsione -1, autogol -2, rigore sbagliato -3, gol subito dal portiere -1. I ruoli sono quelli di ESPN e possono essere diversi da quelli del fantacalcio.</p>
+ <p>I voti della rosa partono da 6 e cambiano con gol, assist, tiri in porta, falli, cartellini, parate, gol subiti e risultato. Poi si sommano i bonus e malus classici: gol +3, assist +1, rigore parato +3, ammonizione -0,5, espulsione -1, autogol -2, rigore sbagliato -3, gol subito dal portiere -1. I ruoli di partenza sono quelli di ESPN: se nel tuo fantacalcio un giocatore ha un ruolo diverso, cambialo nella rosa. Il suo voto resta lo stesso.</p>
  <p>Nel calendario, la media indica quanti punti a partita farebbe una squadra di forza media contro quelle avversarie, tenendo conto di casa e trasferta.</p>
  <p>A pari punti valgono gli scontri diretti, quando sono stati giocati entrambi, poi la differenza reti. Per il primo posto, e per l'ultimo posto salvezza, a pari punti si gioca uno spareggio. I posti in Europa possono cambiare con la Coppa Italia.</p>
  <p>Risultati e calendario: <a href="https://github.com/openfootball/italy">openfootball</a> (pubblico dominio), ESPN e <a href="https://www.footballwebpages.co.uk/italian-serie-a/fixtures-results/december">Football Web Pages</a>. Orari e TV: <a href="https://calciodangolo.com/serie-a-anticipi-posticipi-13-19-giornata-orari-tv/">Calcio d'angolo</a> e <a href="https://www.calcioefinanza.it/2026/12/15/serie-anticipi-posticipi-20-21-turno/">Calcio e Finanza</a>, dal programma della Lega Serie A. Pagina amatoriale, non ufficiale e non collegata alla Lega o alle squadre.</p>
@@ -287,6 +296,10 @@ let fuso; // vuoto = fuso di chi guarda
 const quando = p => p[6] ? new Date(istante(p)).toLocaleString('it', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: fuso }) + (p[7] ? ', ' + p[7].replace('+?', '').replace('+', ' e ') : '') : `verso ${/^(8|11) /.test(giorno(p[3])) ? "l'" : 'il '}${giorno(p[3])}, orario da fissare`;
 // La pagina si può ridisegnare con dati nuovi: prima si spengono timer, osservatori e ascoltatori del disegno precedente
 let spegni = [], disegno = 0;
+// "Højlund" si trova anche scrivendo "hojlund", "N’Dri" scrivendo "ndri" o "n'dri"
+const LETT = { 'ø': 'o', 'œ': 'oe', 'æ': 'ae', 'ß': 'ss', 'ł': 'l', 'đ': 'd', 'ð': 'd', 'þ': 'th', 'ı': 'i' };
+const piano = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’‘`.]/g, '').replace(/[øœæßłđðþı]/g, c => LETT[c]).replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+let daLink = /^#rosa=([\w.-]+)$/.exec(location.hash)?.[1];
 const su = (el, f) => { const o = new ResizeObserver(f); o.observe(el); spegni.push(() => o.disconnect()) };
 const ogni = (f, ms) => { const t = setInterval(f, ms); spegni.push(() => clearInterval(t)) };
 const ascolta = (el, e, f) => { el.addEventListener(e, f); spegni.push(() => el.removeEventListener(e, f)) };
@@ -571,7 +584,8 @@ function avvia([D, GIO]) {
   // La tua rosa: giocatori e voti da giocatori.json. Se il file manca, la sezione resta nascosta
   $('rosa').hidden = !GIO; if (GIO) {
   const RUO = { P: ['Portieri', 3], D: ['Difensori', 8], C: ['Centrocampisti', 8], A: ['Attaccanti', 6] };
-  const POOL = GIO.giocatori.map(([id, n, r, t], i) => ({ i, id, n, r, t, c: n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase() }));
+  const POOL = GIO.giocatori.map(([id, n, r, t], i) => ({ i, id, n, r, t }));
+  for (const x of POOL) { x.r0 = x.r; x.c = piano(x.n) }
   const perId = new Map(POOL.map(x => [x.id, x.i])), corto = n => { const q = n.split(' '); return q.length > 1 ? q.slice(1).join(' ') : n };
   const schede = new Map(); // giornata -> giocatore -> voto
   for (const [g, l] of Object.entries(GIO.voti)) schede.set(+g, new Map(l.map(([i, v, gol, ass, am, es, au, sb, pp, su]) => {
@@ -585,28 +599,59 @@ function avvia([D, GIO]) {
   // Rosa di esempio: giocatori con almeno 10 voti, mescolati tra i buoni e i normali, al massimo 2 per squadra e ruolo
   const ESE = Object.entries(RUO).flatMap(([k, [, q]]) => { const l = POOL.filter(x => x.r === k && x.k >= 10).sort((a, b) => b.m - a.m), o = [], st = Math.max(1, Math.floor(l.length / q / 1.6)); for (let j = 1; o.length < q && j < l.length; j += st) o.push(l[j].i); return o });
   let rosa = leggi('a27-rosa', null), gior = [...schede.keys()].sort((a, b) => b - a), rgio = gior.find(g => P.filter(p => p[0] === g && M.giocata(p)).length >= 8) ?? gior[0]; // non una giornata appena iniziata
+  const ruoli = leggi('a27-ruoli', {}) || {}, metti = () => POOL.forEach(x => { x.r = ruoli[x.id] || x.r0 }); metti();
+  const SIG = { P: 'Portiere', D: 'Difensore', C: 'Centrocampista', A: 'Attaccante' };
+  const selR = z => z.r0 === 'P' ? 'Portiere' : `<select class="rs" data-r="${z.i}" aria-label="Ruolo di ${esc(z.n)}">${['D', 'C', 'A'].map(k => `<option value="${k}" ${k === z.r ? 'selected' : ''}>${SIG[k]}</option>`).join('')}</select>`;
   rosa = Array.isArray(rosa) ? rosa.map(id => perId.get(id)).filter(i => i != null) : ESE;
   const MOD = ['3-4-3', '3-5-2', '4-3-3', '4-4-2', '4-5-1', '5-3-2', '5-4-1'];
   const schiera = (v, m) => { const q = [1, ...m.split('-').map(Number)], o = {}; let tot = 0, man = 0; 'PDCA'.split('').forEach((k, i) => { o[k] = v.filter(x => x.r === k && x.y).sort((a, b) => b.y.f - a.y.f).slice(0, q[i]); man += q[i] - o[k].length; tot += somma(o[k].map(x => x.y.f)) }); return { m, o, tot, man } };
   const num = x => dec(x, 1).replace(',0', '');
   const fai = () => {
-    salva('a27-rosa', rosa.map(i => POOL[i].id));
+    salva('a27-rosa', rosa.map(i => POOL[i].id)); salva('a27-ruoli', ruoli);
     const v = rosa.map(i => ({ ...POOL[i], y: pag(POOL[i], rgio) })), tutti = MOD.map(m => schiera(v, m)).sort((a, b) => a.man - b.man || b.tot - a.tot), sm = $('rmo').value, x = sm ? tutti.find(z => z.m === sm) : tutti[0];
     const tit = new Set('PDCA'.split('').flatMap(k => x.o[k].map(z => z.i))), top = Math.max(-99, ...v.filter(z => tit.has(z.i)).map(z => z.y.f));
     $('rp1').innerHTML = !tit.size ? '<span>Nessuno dei tuoi giocatori ha ancora un voto in questa giornata.</span>' : `<span class="num">${num(x.tot)}</span><span>punti con il <b>${x.m}</b>${sm && tutti[0].m !== sm ? `, ${num(tutti[0].tot - x.tot)} meno del modulo migliore (${tutti[0].m})` : ', il modulo migliore di questa giornata'}</span>`;
     $('pf').innerHTML = 'ACDP'.split('').map(k => `<div class="rl">${x.o[k].map(z => `<div class="gc ${z.y.f === top ? 'su' : ''}">${mg(z.t)}<span>${corto(z.n)}</span><b>${num(z.y.f)}</b></div>`).join('')}</div>`).join('');
     const pan = v.filter(z => z.y && !tit.has(z.i)).sort((a, b) => b.y.f - a.y.f)[0], eroe = v.find(z => tit.has(z.i) && z.y.f === top);
     $('rn').textContent = (x.man ? `Mancano ${x.man} giocatori con il voto. ` : '') + (eroe ? `Il migliore è ${eroe.n} con ${num(top)}. ` : '') + (pan ? `Primo degli esclusi: ${pan.n}, ${num(pan.y.f)}.` : '');
-    $('rl1').innerHTML = Object.entries(RUO).map(([k, [no, q]]) => { const l = v.filter(z => z.r === k).sort((a, b) => (b.y ? b.y.f : -9) - (a.y ? a.y.f : -9)); return `<h4>${no} (${l.length} su ${q})</h4><div class="gr hd"><i></i><i></i><span>Voto</span><span>Totale</span><i></i></div>` + l.map(z => `<div class="gr ${tit.has(z.i) ? 'ti' : ''}">${mg(z.t)}<span class="nn">${z.n}<small>${nome(z.t)}, media ${dec(z.m, 2)}${z.y && z.y.et.length ? ', ' + z.y.et.join(', ') : ''}</small></span><span class="tn">${z.y ? num(z.y.v) : 's.v.'}</span><span class="fv tn">${z.y ? num(z.y.f) : '–'}</span><button data-x="${z.i}" aria-label="Togli ${z.n}">×</button></div>`).join('') }).join('');
+    $('rl1').innerHTML = Object.entries(RUO).map(([k, [no, q]]) => { const l = v.filter(z => z.r === k).sort((a, b) => (b.y ? b.y.f : -9) - (a.y ? a.y.f : -9)); return `<h4>${no} (${l.length} su ${q}${l.length > q ? ', ' + (l.length - q) + ' di troppo' : ''})</h4><div class="gr hd"><i></i><i></i><span>Voto</span><span>Totale</span><i></i></div>` + l.map(z => `<div class="gr ${tit.has(z.i) ? 'ti' : ''}">${mg(z.t)}<span class="nn">${z.n}<small>${nome(z.t)}, media ${dec(z.m, 2)}${z.y && z.y.et.length ? ', ' + z.y.et.join(', ') : ''}${z.r0 === 'P' ? '' : '<br>' + selR(z)}</small></span><span class="tn">${z.y ? num(z.y.v) : 's.v.'}</span><span class="fv tn">${z.y ? num(z.y.f) : '–'}</span><button data-x="${z.i}" aria-label="Togli ${z.n}">×</button></div>`).join('') }).join('');
+    const LIM = $('rsq').value ? 60 : 30;
     const pieno = k => rosa.filter(i => POOL[i].r === k).length >= RUO[k][1];
-    const cer = $('rq').value.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase(), lib = POOL.filter(z => !rosa.includes(z.i) && (!$('rr').value || z.r === $('rr').value) && (!cer || z.c.includes(cer) || nome(z.t).toLowerCase().startsWith(cer))).sort((a, b) => (b.k >= 5) - (a.k >= 5) || b.m - a.m);
-    $('rc').textContent = lib.length > 30 ? `I primi 30 su ${lib.length}, dalla media più alta. Cerca un nome per trovare gli altri.` : lib.length ? '' : 'Nessun giocatore libero con questa ricerca.';
-    $('rd').innerHTML = lib.slice(0, 30).map(z => { const y = pag(z, rgio); return `<div class="gr">${mg(z.t)}<span class="nn">${z.n}<small>${{ P: 'Portiere', D: 'Difensore', C: 'Centrocampista', A: 'Attaccante' }[z.r]}, ${nome(z.t)}, media ${dec(z.m, 2)} in ${z.k} ${z.k === 1 ? 'partita' : 'partite'}</small></span><span class="tn">${y ? num(y.v) : 's.v.'}</span><span class="fv tn">${y ? num(y.f) : '–'}</span><button data-a="${z.i}" aria-label="Aggiungi ${z.n}" ${pieno(z.r) ? 'disabled title="Ruolo al completo: togline prima uno"' : ''}>+</button></div>` }).join('');
+    const cer = piano($('rq').value), csq = $('rsq').value, lib = POOL.filter(z => !rosa.includes(z.i) && (!$('rr').value || z.r === $('rr').value) && (csq === '' || z.t === +csq) && (!cer || z.c.includes(cer) || piano(nome(z.t)).startsWith(cer))).sort((a, b) => (b.k >= 5) - (a.k >= 5) || b.m - a.m);
+    $('rc').textContent = lib.length > LIM ? `I primi 30 su ${lib.length}, dalla media più alta. Cerca un nome o scegli una squadra per trovare gli altri.` : lib.length ? '' : 'Nessun giocatore libero con questa ricerca.';
+    $('rd').innerHTML = lib.slice(0, LIM).map(z => { const y = pag(z, rgio); return `<div class="gr">${mg(z.t)}<span class="nn">${z.n}<small>${selR(z)} ${nome(z.t)}, media ${dec(z.m, 2)} in ${z.k} ${z.k === 1 ? 'partita' : 'partite'}</small></span><span class="tn">${y ? num(y.v) : 's.v.'}</span><span class="fv tn">${y ? num(y.f) : '–'}</span><button data-a="${z.i}" aria-label="Aggiungi ${z.n}" ${pieno(z.r) ? 'disabled title="Ruolo al completo: togline prima uno"' : ''}>+</button></div>` }).join('');
   };
   $('rgi').innerHTML = [...schede.keys()].sort((a, b) => b - a).map(g => `<option value="${g}">${g}ª</option>`).join('');
   $('rmo').innerHTML = '<option value="">Il migliore</option>' + MOD.map(m => `<option>${m}</option>`).join('');
-  $('rgi').value = rgio; $('rgi').onchange = () => { rgio = +$('rgi').value; fai() }; $('rmo').onchange = fai; $('rri').onclick = () => { rosa = [...ESE]; fai() }; $('rvu').onclick = () => { rosa = []; fai() }; $('rr').onchange = fai; $('rq').oninput = () => { $('rr').value = ''; fai() };
-  ascolta($('rosa'), 'click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) { rosa = rosa.filter(i => i !== +b.dataset.x); $('rm').open = true; $('rq').value = ''; $('rr').value = POOL[+b.dataset.x].r } else if (b.dataset.a) rosa = [...rosa, +b.dataset.a]; else return; fai() });
+  $('rgi').value = rgio; $('rgi').onchange = () => { rgio = +$('rgi').value; fai() }; $('rmo').onchange = fai;  $('rr').onchange = fai; $('rq').oninput = () => { $('rr').value = $('rsq').value = ''; fai() };
+  // Prima di ogni cambio si mette da parte la rosa: "Annulla" la riporta com'era
+  const avviso = (t, az) => { $('rav').hidden = !t; $('rav').innerHTML = t ? `<span>${esc(t)}</span>` + az.map(([n], i) => `<button data-v="${i}">${n}</button>`).join('') : ''; $('rav').onclick = e => { const b = e.target.closest('[data-v]'); if (b) az[+b.dataset.v][1]() } };
+  const ripristina = o => { rosa = o.r.map(id => perId.get(id)).filter(i => i != null); for (const k in ruoli) delete ruoli[k]; Object.assign(ruoli, o.q); metti(); fai() };
+  const foto = () => ({ r: rosa.map(i => POOL[i].id), q: { ...ruoli } });
+  const offri = (testo, o) => { scelte0.ann = [testo, o]; avviso(testo, [['Annulla', () => { scelte0.ann = null; ripristina(o); avviso('') }]]) };
+  const cambia = (testo, f) => { const o = foto(); f(); metti(); fai(); offri(testo, o) };
+  avviso(''); if (scelte0.ann) offri(...scelte0.ann);
+  const sbianca = () => { $('rvu').className = ''; $('rvu').textContent = 'Svuota la rosa' };
+  $('rvu').onclick = () => {
+    if (!$('rvu').className) { $('rvu').className = 'ok'; $('rvu').textContent = 'Sicuro? Tocca ancora per svuotare'; setTimeout(sbianca, 5000); return }
+    sbianca(); cambia('Rosa svuotata.', () => { rosa = [] }); $('rav').scrollIntoView({ block: 'center' });
+  };
+  $('rri').onclick = () => { cambia('Ora c\'è la rosa di esempio.', () => { rosa = [...ESE] }); $('rav').scrollIntoView({ block: 'center' }) };
+  const codice = () => rosa.map(i => POOL[i].id.toString(36) + (POOL[i].r !== POOL[i].r0 ? POOL[i].r : '')).join('.');
+  $('rli').onclick = async () => {
+    const u = location.href.split('#')[0] + '#rosa=' + codice(); let ok = rosa.length > 0;
+    if (ok) try { await navigator.clipboard.writeText(u); $('rlt').hidden = true } catch { ok = false; $('rlt').hidden = false; $('rlt').value = u; $('rlt').select() }
+    $('rlm').textContent = !rosa.length ? 'La rosa è vuota: aggiungi prima qualche giocatore.' : ok ? 'Link copiato: incollalo in una nota o mandalo a te stesso.' : 'Copia questo link:';
+  };
+  ascolta($('rosa'), 'change', e => { const i = e.target.dataset?.r; if (i) { const x = POOL[+i], k = e.target.value; cambia(`${x.n} ora è ${SIG[k].toLowerCase()}.`, () => { if (k === x.r0) delete ruoli[x.id]; else ruoli[x.id] = k }) } });
+  const sq0 = $('rsq').value; $('rsq').innerHTML = '<option value="">Tutte</option>' + [...Array(N).keys()].sort((a, b) => nome(a).localeCompare(nome(b))).map(t => `<option value="${t}">${nome(t)}</option>`).join(''); $('rsq').value = sq0; $('rsq').onchange = fai;
+  if (daLink) {
+    const q = {}, l = daLink.split('.').map(c => { const m = /^([0-9a-z]+)([DCA]?)$/.exec(c), id = m && parseInt(m[1], 36); if (!m || !perId.has(id)) return null; if (m[2]) q[id] = m[2]; return id }).filter(Boolean), mia = leggi('a27-rosa', null);
+    daLink = null; try { history.replaceState(null, '', location.pathname + location.search) } catch {}
+    const ese = ESE.map(i => POOL[i].id).join(), usa = () => { const o = foto(); ripristina({ r: l, q }); offri('Rosa caricata dal link.', o) };
+    if (l.length) { if (!mia || !mia.length || mia.join() === ese || mia.join() === l.join()) usa(); else avviso(`Il link contiene una rosa di ${l.length} giocatori. Vuoi usarla al posto della tua?`, [['Usa quella del link', usa], ['Tieni la mia', () => avviso('')]]); setTimeout(() => $('rosa').scrollIntoView(), 200) }
+  }
+  ascolta($('rosa'), 'click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) { const x = POOL[+b.dataset.x]; $('rm').open = true; $('rq').value = ''; $('rsq').value = ''; $('rr').value = x.r; cambia(`${x.n} tolto dalla rosa.`, () => { rosa = rosa.filter(i => i !== x.i) }) } else if (b.dataset.a) { const x = POOL[+b.dataset.a]; cambia(`${x.n} aggiunto alla rosa.`, () => { rosa = [...rosa, x.i] }) } });
   fai();
   }
 
