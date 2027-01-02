@@ -285,9 +285,19 @@ const istante = p => {
 const giorno = d => new Date(d + 'T12:00:00').toLocaleDateString('it', { day: 'numeric', month: 'long' });
 let fuso; // vuoto = fuso di chi guarda
 const quando = p => p[6] ? new Date(istante(p)).toLocaleString('it', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: fuso }) + (p[7] ? ', ' + p[7].replace('+?', '').replace('+', ' e ') : '') : `verso ${/^(8|11) /.test(giorno(p[3])) ? "l'" : 'il '}${giorno(p[3])}, orario da fissare`;
-const su = (el, f) => new ResizeObserver(f).observe(el);
+// La pagina si può ridisegnare con dati nuovi: prima si spengono timer, osservatori e ascoltatori del disegno precedente
+let spegni = [], disegno = 0;
+const su = (el, f) => { const o = new ResizeObserver(f); o.observe(el); spegni.push(() => o.disconnect()) };
+const ogni = (f, ms) => { const t = setInterval(f, ms); spegni.push(() => clearInterval(t)) };
+const ascolta = (el, e, f) => { el.addEventListener(e, f); spegni.push(() => el.removeEventListener(e, f)) };
+const scelte0 = {}; // schede e menu scelti da chi guarda, conservati tra un disegno e l'altro
+const vivi = new Map(), kDir = p => p[1] + '-' + p[2]; let visti = {}, flash = {};
+const finita = v => v && v.st === 'post' && /FULL_TIME|FINAL/.test(v.nt);
+// Copia nei dati i risultati finali letti in diretta; restituisce quanti sono nuovi
+const unisci = D => { let n = 0; for (const p of D.partite) { const v = vivi.get(kDir(p)); if (!M.giocata(p) && finita(v)) { p[4] = v.x; p[5] = v.y; n++ } } return n };
 
 function avvia([D, GIO]) {
+  spegni.forEach(f => f()); spegni = []; const io = ++disegno;
   const S = D.squadre, N = S.length, P = D.partite, TOT = 2 * (N - 1), nome = t => S[t][0];
   const fatte = P.filter(M.giocata), G = Math.max(...fatte.map(p => p[0]));
   const C = M.classifica(P, N), F = M.forze(P, N), Z = M.simula(P, N, { giri: 10000, f: F }), T = M.scudetto(P, N, TOT);
@@ -328,7 +338,7 @@ function avvia([D, GIO]) {
 
   // Risultati in diretta: chi guarda legge il punteggio da ESPN, ogni 30 secondi e solo quando si gioca
   const DIR = 'https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=', conOra = P.filter(p => p[6]), ORA = 36e5;
-  const vivi = new Map(), kDir = p => p[1] + '-' + p[2]; let errore = false, letta = 0, visti = {}, flash = {};
+  let errore = false, letta = 0;
   const qualeG = () => {
     const ora = Date.now(), ord = [...conOra].sort((a, b) => istante(a) - istante(b)), ult = ord.filter(p => istante(p) <= ora).pop(), pros = ord.find(p => istante(p) > ora);
     if (ult && ora - istante(ult) < 26 * ORA && !(pros && pros[0] !== ult[0] && istante(pros) - ora < 10 * ORA)) return ult[0];
@@ -380,13 +390,23 @@ function avvia([D, GIO]) {
       try { await leggiDir([...new Set(da.map(p => p[3]))]); errore = false; letta = ora } catch (e) { errore = true }
       for (const [k, v] of vivi) { const t = v.x + v.y; if (k in visti && t > visti[k]) flash[k] = Date.now() + 25e3; visti[k] = t }
     }
+    if (io !== disegno) return;
+    if (unisci(D)) return avvia([D, GIO]); // partita finita: classifica, probabilità e tutto il resto si ricalcolano
     dirette();
   };
-  dirette(); giro(); setInterval(giro, 3e4); document.addEventListener('visibilitychange', () => { if (!document.hidden) giro() });
+  // I voti arrivano da GitHub: finché mancano quelli di una partita finita, si controlla ogni 5 minuti
+  const nuoviVoti = async () => {
+    if (document.hidden || !GIO || !P.some(p => M.giocata(p) && !GIO.lette?.includes(p.slice(0, 3).join('-')))) return;
+    try {
+      const [d, g] = await Promise.all(['dati.json', 'giocatori.json'].map(x => fetch(x, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json() })));
+      if (io === disegno && g.lette.length > GIO.lette.length) { unisci(d); avvia([d, g]) }
+    } catch {}
+  };
+  dirette(); giro(); ogni(giro, 3e4); ogni(nuoviVoti, 3e5); ascolta(document, 'visibilitychange', () => { if (!document.hidden) giro() });
 
   // Classifica
   const MODI = [['Vera', 'La classifica vera. Muovi il cursore per tornare indietro: le frecce dicono chi è salito o sceso rispetto alla giornata prima.'], ['In casa', 'Solo le partite giocate in casa.'], ['In trasferta', 'Solo le partite giocate fuori.'], ['Ultime 5', 'Contano solo le ultime cinque giornate: chi è in forma adesso.'], ['2 punti a vittoria', 'Com\'era fino al 1994: due punti per la vittoria, uno per il pareggio.'], ['Contro le prime 8', 'Solo le partite contro le otto migliori della classifica: chi è grande con le grandi.'], ['A distanze vere', 'Ogni riga è un punto: più spazio c\'è tra due squadre, più sono lontane. Muovi il cursore e guarda il gruppo che si allunga.']];
-  let modo = 0, gio = G;
+  let modo = scelte0.modo ?? 0, gio = G;
   const tabella = () => {
     const fino = gio; let r, prec = null; const vera = M.classifica(P, N, 'tutte', fino);
     if (modo === 1) r = M.classifica(P, N, 'casa', fino); else if (modo === 2) r = M.classifica(P, N, 'fuori', fino);
@@ -417,7 +437,7 @@ function avvia([D, GIO]) {
     }).join('');
   };
   $('modi').innerHTML = MODI.map(x => `<button>${x[0]}</button>`).join('');
-  $('modi').onclick = e => { const b = e.target.closest('button'); if (b) { modo = [...$('modi').children].indexOf(b); tabella() } };
+  $('modi').onclick = e => { const b = e.target.closest('button'); if (b) { scelte0.modo = modo = [...$('modi').children].indexOf(b); tabella() } };
   $('gr').max = G; $('gr').value = G; $('gr').oninput = e => { gio = +e.target.value; tabella() }; tabella();
 
   // Scudetto
@@ -440,6 +460,7 @@ function avvia([D, GIO]) {
   const serie = []; let mt = G;
   const COL = ['light-dark(#0b47b8,#86b0ff)', 'light-dark(#d4490f,#ff9a62)', 'light-dark(#0b7d61,#4fd3ae)', 'light-dark(#8a2fb0,#d79bf2)', 'light-dark(#8a6a00,#e6c34a)'];
   const calcola = g => {
+    if (io !== disegno) return;
     if (g < G) { serie.push(M.simula(P.map(p => p[0] <= g ? p : p.slice(0, 4)), N, { giri: 2000 }).pos.map(x => x[0])); return setTimeout(calcola, 0, g + 1) }
     serie.push(Z.pos.map(x => x[0]));
     const mx = t => Math.max(...serie.map(v => v[t])), chi = [capo.t, ...C.map(r => r.t).filter(t => t !== capo.t).sort((a, b) => Z.pos[b][0] - Z.pos[a][0]).slice(0, 4)];
@@ -513,12 +534,12 @@ function avvia([D, GIO]) {
   };
   $('tg').innerHTML = gt.map(g => `<button data-g="${g}">${g}ª</button>`).join('') + '<button data-g="0">Tutte</button>';
   $('tg').onclick = e => { const b = e.target.closest('button'); if (b) { tg = +b.dataset.g; tv() } };
-  $('tf').insertAdjacentHTML('beforeend', '<optgroup label="Una squadra">' + [...Array(N).keys()].sort((a, b) => nome(a).localeCompare(nome(b))).map(t => `<option value="${t}">${nome(t)}</option>`).join('') + '</optgroup>');
+  const tf0 = $('tf').value; $('tf').querySelector('optgroup')?.remove(); $('tf').insertAdjacentHTML('beforeend', '<optgroup label="Una squadra">' + [...Array(N).keys()].sort((a, b) => nome(a).localeCompare(nome(b))).map(t => `<option value="${t}">${nome(t)}</option>`).join('') + '</optgroup>'); $('tf').value = tf0;
   // Scegliendo una squadra si vedono tutte le sue partite già fissate
   $('tf').onchange = () => { if ($('tf').value) tg = 0; tv() };
   $('tz').innerHTML = `<option value="">Il tuo fuso (${esc((ZONE.find(z => z[0] === mio) || [0, mio.split('/').pop().replace(/_/g, ' ')])[1])})</option>` + ZONE.filter(z => z[0] !== mio).map(z => `<option value="${z[0]}">${z[1]}</option>`).join('');
   $('tz').onchange = () => { fuso = $('tz').value || undefined; testa(); scheda(); scegli(); tv(); dirette() };
-  tv(); setInterval(tv, 6e4);
+  $('tz').value = fuso || ''; tv(); ogni(tv, 6e4);
 
   // Difficoltà del calendario: punti che farebbe una squadra media contro quell'avversaria, in casa o fuori
   const FM = { ...F, att: [...F.att, 1], dif: [...F.dif, 1] }, attesi = (a, casa) => { const u = casa ? M.unoXdue(FM, N, a) : M.unoXdue(FM, a, N); return 3 * u[casa ? 0 : 2] + u[1] };
@@ -585,7 +606,7 @@ function avvia([D, GIO]) {
   $('rgi').innerHTML = [...schede.keys()].sort((a, b) => b - a).map(g => `<option value="${g}">${g}ª</option>`).join('');
   $('rmo').innerHTML = '<option value="">Il migliore</option>' + MOD.map(m => `<option>${m}</option>`).join('');
   $('rgi').value = rgio; $('rgi').onchange = () => { rgio = +$('rgi').value; fai() }; $('rmo').onchange = fai; $('rri').onclick = () => { rosa = [...ESE]; fai() }; $('rvu').onclick = () => { rosa = []; fai() }; $('rr').onchange = fai; $('rq').oninput = () => { $('rr').value = ''; fai() };
-  $('rosa').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) { rosa = rosa.filter(i => i !== +b.dataset.x); $('rm').open = true; $('rq').value = ''; $('rr').value = POOL[+b.dataset.x].r } else if (b.dataset.a) rosa = [...rosa, +b.dataset.a]; else return; fai() });
+  ascolta($('rosa'), 'click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) { rosa = rosa.filter(i => i !== +b.dataset.x); $('rm').open = true; $('rq').value = ''; $('rr').value = POOL[+b.dataset.x].r } else if (b.dataset.a) rosa = [...rosa, +b.dataset.a]; else return; fai() });
   fai();
   }
 
@@ -665,7 +686,7 @@ function avvia([D, GIO]) {
   $('an13').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; att13 = att13 === i ? -1 : i; $('an13').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === att13)); grafico() };
   su($('gs'), grafico);
   const ud = [...fatte].sort((a, b) => a[3] + (a[6] || '') < b[3] + (b[6] || '') ? -1 : 1).pop();
-  $('agg').textContent = `Ultimo risultato inserito: ${R(ud)}, ${giorno(ud[3])} (${ud[0]}ª giornata). I risultati arrivano da soli, di solito entro un'ora o due dalla fine della partita. Per le date non ancora fissate è indicata la domenica del turno.`;
+  $('agg').textContent = `Ultimo risultato inserito: ${R(ud)}, ${giorno(ud[3])} (${ud[0]}ª giornata). I risultati si aggiungono da soli a fine partita, i voti dei giocatori un po' più tardi. Per le date non ancora fissate è indicata la domenica del turno.`;
 }
 // Torna su: compare dopo la prima schermata
 const sali = () => { $('up').hidden = scrollY < innerHeight * .8 };
